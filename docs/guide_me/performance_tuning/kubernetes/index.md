@@ -60,7 +60,7 @@ The following table contains the rendering scenario details for the small config
     - Pages and Portlets: 30% of the user load (50% authenticated and 50% anonymous).
     - DAM: 30% of the user load (all anonymous).
 
-    Refer to the [DX Sizing rendering scenarios guide](./dxsizing_rendering_scenarios.pdf){target="_blank"} for more information.
+    Refer to the [DX Sizing rendering scenarios guide](./dxsizing_rendering_scenarios.pdf) for more information.
 
 - All authenticated users were added to openLDAP with the "User" role.
 - The same users are utilized for both WCM and Pages and Portlets. 

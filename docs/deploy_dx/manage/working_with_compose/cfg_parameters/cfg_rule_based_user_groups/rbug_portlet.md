@@ -2,7 +2,7 @@
 
 You can deploy the **SoftGroups** portlet in two ways:
 
-- Import the [DeploySoftGroupsPortlet.xml](./DeploySoftGroupsPortlet.xml){target="_blank"} file using the `xmlaccess` function of DXClient:
+- Import the [DeploySoftGroupsPortlet.xml](./DeploySoftGroupsPortlet.xml) file using the `xmlaccess` function of DXClient:
 
      ```xml
      dxclient xmlaccess -xmlFile DeploySoftGroupsPortlet.xml

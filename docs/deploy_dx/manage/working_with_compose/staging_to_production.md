@@ -34,7 +34,7 @@ Refer to the following steps to stage your solutions from the source system to t
 
     ```
 
-    This command produces an XML output file that contains the list of all the virtual portals on the source system. It can be found on the source system and is copied here: [ExportVirtualPortals.xml](./ExportVirtualPortals.xml){target="_blank"}. Name the output file `ExportVirtualPortals.xml.out`.
+    This command produces an XML output file that contains the list of all the virtual portals on the source system. It can be found on the source system and is copied here: [ExportVirtualPortals.xml](./ExportVirtualPortals.xml). Name the output file `ExportVirtualPortals.xml.out`.
 
 5. Export the base portal from the source system by running the following command on the source portal's base virtual portal. For example, the result file could be called `baseVPExportRelease.xml`.
 
@@ -42,7 +42,7 @@ Refer to the following steps to stage your solutions from the source system to t
     dxclient xmlaccess -xmlFile ExportRelease.xml
     ```
 
-    This command produces an XML output file of the base portal on the source system. It can be found on the source system and is copied here: [ExportRelease.xml](./ExportRelease.xml){target="_blank"}. Name the output file `baseVPExportRelease.xml.out`.
+    This command produces an XML output file of the base portal on the source system. It can be found on the source system and is copied here: [ExportRelease.xml](./ExportRelease.xml). Name the output file `baseVPExportRelease.xml.out`.
 
 6. Export your virtual portals using the following command for the first virtual portal on the source system. For example, the result file could be called `vp1Export.xml`.
 
@@ -50,7 +50,7 @@ Refer to the following steps to stage your solutions from the source system to t
     dxclient xmlaccess -xmlFile ExportUniqueRelease.xml -xmlConfigPath /wps/config/vp1
     ```
 
-    This command produces an XML output file that contains all the resources on the virtual portal. It can be found on the source system and is copied here: [ExportUniqueRelease.xml](./ExportUniqueRelease.xml){target="_blank"}. Name the output file `vp1ExportRelease.xml.out`.
+    This command produces an XML output file that contains all the resources on the virtual portal. It can be found on the source system and is copied here: [ExportUniqueRelease.xml](./ExportUniqueRelease.xml). Name the output file `vp1ExportRelease.xml.out`.
 
     Repeat this step for each virtual portal on the source system. Ensure you use a unique name for each `dxclient xmlaccess` output. Each output file will be used as input when you import the virtual portals to the target system.
 
@@ -68,9 +68,9 @@ Refer to the following steps to stage your solutions from the source system to t
 
     These XMLAccess files can be found on the source system and are copied here:
 
-    - [CleanPortalWithoutWebApps.xml](./CleanPortalWithoutWebApps.xml){target="_blank"}
-    - [AddBasePortalResources.xml](./AddBasePortalResources.xml){target="_blank"}
-    - [SchedulerCleanupTask.xml](./SchedulerCleanupTask.xml){target="_blank"}
+    - [CleanPortalWithoutWebApps.xml](./CleanPortalWithoutWebApps.xml)
+    - [AddBasePortalResources.xml](./AddBasePortalResources.xml)
+    - [SchedulerCleanupTask.xml](./SchedulerCleanupTask.xml)
 
 8. Run the scheduler using the `Task.xml` script on the target WebEngine container by executing the following command:
 
@@ -78,7 +78,7 @@ Refer to the following steps to stage your solutions from the source system to t
     dxclient xmlaccess -xmlFile Task.xml
     ```
 
-    This command forces the cleanup task to run, which removes resources that were *soft*-deleted. It can be found on the source system and is copied here: [Task.xml](./Task.xml){target="_blank"}.
+    This command forces the cleanup task to run, which removes resources that were *soft*-deleted. It can be found on the source system and is copied here: [Task.xml](./Task.xml).
 
 9. Transfer the WebDAV themes from the source system to the target system.
 
@@ -96,7 +96,7 @@ Refer to the following steps to stage your solutions from the source system to t
         dxclient xmlaccess -xmlFile ExportThemesAndSkins.xml
         ```
 
-        This command exports all the themes and skins from the source portal. It can be found on the source system and is copied here: [ExportThemesAndSkins.xml](./ExportThemesAndSkins.xml){target="_blank"}.
+        This command exports all the themes and skins from the source portal. It can be found on the source system and is copied here: [ExportThemesAndSkins.xml](./ExportThemesAndSkins.xml).
 
     6. Edit the XML output file created in step 5 to remove any themes and skins not created using the Theme Manager. This includes all the themes in the base portal (for example, Portal 8.5 theme). Name the output file `ExportThemesAndSkins.xml.out`.
 
