@@ -12,7 +12,7 @@ Learn how to update the `server.xml` properties and how to configure the DX Comp
 Learn how to connect to an external database and transfer the content of the Derby database to the external database.
 - **[Enabling HADR support for DB2](webengine_db2_hadr.md)**  
 Learn how to enable High Availability Disaster Recovery (HADR) support for IBM DB2 in WebEngine.
-- **[Enabling HADR support for Oracle Data Guard](webengine_oracle_hadr.md)**  
+- **[Enabling HADR support for Oracle](webengine_oracle_hadr.md)**  
 Learn how to enable High Availability Disaster Recovery (HADR) support for Oracle Data Guard in WebEngine.
 - **[Configuring LDAP](ldap_configuration.md)**  
 Learn how to configure a Lightweight Directory Access Protocol (LDAP) registry in HCL DX Compose.

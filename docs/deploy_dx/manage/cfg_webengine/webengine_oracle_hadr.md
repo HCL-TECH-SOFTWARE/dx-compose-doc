@@ -2,47 +2,66 @@
 id: webengine-oracle-hadr
 ---
 
-# Oracle Data Guard HADR Support for WebEngine
+# Enabling HADR support for Oracle
 
-## Oracle High Availability and Disaster Recovery (HADR)
+WebEngine supports connectivity to Oracle databases configured for High Availability Disaster Recovery (HADR). Oracle provides several HADR solutions:
 
-WebEngine supports connectivity to Oracle databases configured for high availability and disaster recovery (HADR). Oracle provides several HADR solutions, including Oracle Data Guard, Oracle Active Data Guard, Oracle Real Application Clusters (RAC), Oracle RAC One Node, and Oracle GoldenGate. Customers can use their preferred Oracle HADR solution if it meets WebEngine's database connectivity requirements and directs new connections to the active database after a switchover or failover.
+- Oracle Data Guard
+- Oracle Active Data Guard
+- Oracle Real Application Clusters (RAC)
+- Oracle RAC One Node
+- Oracle GoldenGate
 
-WebEngine HADR validation has been performed with Oracle Data Guard in a primary/physical-standby configuration. Other Oracle HADR solutions and configurations have not been independently validated with WebEngine.
+You can use your preferred Oracle HADR solution provided it meets the database connectivity requirements of WebEngine and directs new connections to the active database after a switchover or failover.
 
-The tested Data Guard configuration used a two-address JDBC connection descriptor. The descriptor provides connection retry/failover behavior; it does not perform a Data Guard role transition or migrate existing sessions. Role changes are performed by Data Guard, and the active database service must be available for WebEngine to reconnect.
+!!! important
+    - WebEngine HADR support is validated with Oracle Data Guard in a primary and physical-standby configuration. Other Oracle HADR solutions and configurations are not independently validated with WebEngine.
+    - The Java Database Connectivity (JDBC) connection descriptor controls only how WebEngine retries and fails over connections. Data Guard performs the role transition.
+    - Existing sessions are not migrated. WebEngine reconnects only when the active database service is available.
 
-## WebEngine JDBC URL Setup
+## Configuring the WebEngine JDBC URL
 
-The tested JDBC URL uses the Oracle Net connection descriptor below. Replace the host and service placeholders with the values for your deployment. The test used service name `ORCL1PDB` and port `1521` on both hosts.
+1. Build the JDBC URL for your Oracle HADR configuration. The following example shows the two-address connection descriptor that was tested with WebEngine and Oracle Data Guard:
 
-```ini
-jdbc:oracle:thin:@
-  (DESCRIPTION=(CONNECT_TIMEOUT=15)(RETRY_COUNT=20)(RETRY_DELAY=5)
-    (ADDRESS_LIST=(LOAD_BALANCE=off)(FAILOVER=on)
-      (ADDRESS=(PROTOCOL=TCP)(HOST=<PRIMARY_HOST>)(PORT=1521))
-      (ADDRESS=(PROTOCOL=TCP)(HOST=<STANDBY_HOST>)(PORT=1521))
-    )(CONNECT_DATA=(SERVICE_NAME=<PDB_SERVICE_NAME>))
-  )
-```
+    ```ini
+    jdbc:oracle:thin:@
+      (DESCRIPTION=(CONNECT_TIMEOUT=15)(RETRY_COUNT=20)(RETRY_DELAY=5)
+        (ADDRESS_LIST=(LOAD_BALANCE=off)(FAILOVER=on)
+          (ADDRESS=(PROTOCOL=TCP)(HOST=<PRIMARY_HOST>)(PORT=1521))
+          (ADDRESS=(PROTOCOL=TCP)(HOST=<STANDBY_HOST>)(PORT=1521))
+        )(CONNECT_DATA=(SERVICE_NAME=<PDB_SERVICE_NAME>))
+      )
+    ```
 
-### Updating WebEngine Helm / Properties File
+    Set the following parameters in the descriptor:
 
-Add the generated JDBC URL to your WebEngine deployment configuration, such as `values.yaml` or a `ConfigMap`.
+    - `CONNECT_TIMEOUT=15`: Sets the connection timeout, in seconds, for each address connection attempt.
+    - `RETRY_COUNT=20`: Sets the number of connection retries.
+    - `RETRY_DELAY=5`: Sets the delay between retries, in seconds.
+    - `LOAD_BALANCE=off`: Evaluates addresses in the order listed rather than selecting one randomly.
+    - `FAILOVER=on`: Enables connect-time failover across the addresses in `ADDRESS_LIST` when a connection attempt to an address fails. The target database must be active and provide the requested service.
+    - `HOST=<PRIMARY_HOST>`: Specifies the host name of the primary database.
+    - `HOST=<STANDBY_HOST>`: Specifies the host name of the standby database.
+    - `PORT=1521`: Specifies the listener port of each database host. The example uses the default Oracle listener port on both hosts. If your listeners use a different port, replace `1521` in both `ADDRESS` entries.
+    - `SERVICE_NAME=<PDB_SERVICE_NAME>`: Specifies the service name of the application pluggable database (PDB), for example, `ORCL1PDB`. Do not use the system identifier (SID) of the root container database (CDB).
 
-### TNS Descriptor Settings
+    !!! note
+        `RETRY_COUNT` and `RETRY_DELAY` control connection retry behavior only. They do not initiate a database switchover or failover.
 
-- `LOAD_BALANCE=off`: Evaluates addresses in the order listed rather than selecting one randomly.
-- `FAILOVER=on`: Enables connect-time failover across addresses in `ADDRESS_LIST` when a connection attempt to an address fails. The target database must be active and provide the requested service.
-- `CONNECT_TIMEOUT=15`: Sets the connection timeout used for an address connection attempt.
-- `RETRY_COUNT=20` / `RETRY_DELAY=5`: The tested descriptor sets the retry count to 20 and the delay between retries to 5 seconds. These settings control connection retry behavior; they do not initiate a database switchover or failover.
-- `SERVICE_NAME=<PDB_SERVICE_NAME>`: Specifies the application Pluggable Database service (for example, `ORCL1PDB`). Do not use the root CDB SID.
+2. Add the JDBC URL to your WebEngine deployment configuration, such as `values.yaml` or a `ConfigMap`.
 
-## External Documentation
+    <!--Example of the actual configuration?-->
 
-- [Oracle AI Database High Availability](https://www.oracle.com/database/high-availability/)
-- [Oracle Data Guard Concepts and Administration (26ai)](https://docs.oracle.com/en/database/oracle/oracle-database/26/sbydb/)
-- [Oracle RAC Administration and Deployment Guide (26ai)](https://docs.oracle.com/en/database/oracle/oracle-database/26/racad/)
-- [Oracle Data Guard Broker troubleshooting (26ai)](https://docs.oracle.com/en/database/oracle/oracle-database/26/dgbkr/troubleshooting-oracle-data-guard.html)
-- [Oracle Net Services Administrator's Guide (26ai)](https://docs.oracle.com/en/database/oracle/oracle-database/26/netag/)
-- [Oracle Maximum Availability Architecture](https://www.oracle.com/database/maximum-availability-architecture/)
+3. Apply the configuration:
+
+    ```bash
+    helm upgrade <release-name> hcl-dx/dx-deployment -f values.yaml
+    ```
+
+???+ info "Related information"
+    - [Oracle AI Database High Availability](https://www.oracle.com/database/high-availability/){target="_blank"}
+    - [Oracle AI Database Data Guard Concepts and Administration, 26ai](https://docs.oracle.com/en/database/oracle/oracle-database/26/sbydb/){target="_blank"}
+    - [Real Application Clusters Administration and Deployment Guide](https://docs.oracle.com/en/database/oracle/oracle-database/26/racad/){target="_blank"}
+    - [Troubleshooting Oracle Data Guard](https://docs.oracle.com/en/database/oracle/oracle-database/26/dgbkr/troubleshooting-oracle-data-guard.html){target="_blank"}
+    - [Database Net Services Administrator's Guide](https://docs.oracle.com/en/database/oracle/oracle-database/26/netag/){target="_blank"}
+    - [Oracle Maximum Availability Architecture](https://www.oracle.com/database/maximum-availability-architecture/){target="_blank"}
