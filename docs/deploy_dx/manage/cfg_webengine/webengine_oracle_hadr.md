@@ -4,7 +4,7 @@ id: webengine-oracle-hadr
 
 # Enabling HADR support for Oracle
 
-WebEngine supports connectivity to Oracle databases configured for High Availability Disaster Recovery (HADR). Oracle provides several HADR solutions:
+WebEngine supports connectivity to Oracle databases that use High Availability Disaster Recovery (HADR). Oracle provides several HADR solutions:
 
 - Oracle Data Guard
 - Oracle Active Data Guard
@@ -48,9 +48,22 @@ You can use your preferred Oracle HADR solution provided it meets the database c
     !!! note
         `RETRY_COUNT` and `RETRY_DELAY` control connection retry behavior only. They do not initiate a database switchover or failover.
 
-2. Add the JDBC URL to your WebEngine deployment configuration, such as `values.yaml` or a `ConfigMap`.
+2. Add the JDBC URL to your WebEngine deployment configuration, such as `values.yaml` or a `ConfigMap`. For example:
 
-    <!--Example of the actual configuration?-->
+    ```yaml
+    configuration:
+      webEngine:
+        . . .
+        dbDomainProperties:
+          ....
+          community.DbType: oracle
+          community.DbUrl: jdbc:oracle:thin:@(DESCRIPTION=(CONNECT_TIMEOUT=15)(RETRY_COUNT=20)(RETRY_DELAY=5)(ADDRESS_LIST=(LOAD_BALANCE=off)(FAILOVER=on)(ADDRESS=(PROTOCOL=TCP)(HOST=<PRIMARY_HOST>)(PORT=1521))(ADDRESS=(PROTOCOL=TCP)(HOST=<STANDBY_HOST>)(PORT=1521)))(CONNECT_DATA=(SERVICE_NAME=<PDB_SERVICE_NAME>)))
+          ....
+    ```
+
+    !!!note
+        - Configure `DbType` and `DbUrl` for each of the six domains: `release`, `community`, `customization`, `jcr`, `feedback`, and `likeminds`.
+        - Enter the JDBC URL on a single line, with no spaces or line breaks.
 
 3. Apply the configuration:
 
