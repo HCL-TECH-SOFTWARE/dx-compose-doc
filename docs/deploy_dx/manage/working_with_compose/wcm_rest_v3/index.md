@@ -1,6 +1,6 @@
 # REST service for Web Content Manager v3
 
-The HCL Digital Experience (DX) Web Content Manager (WCM) API v3 provides REST access to WCM content, libraries, site areas, categories, taxonomies, and presentation templates. Built on Java API for RESTful Web Services (JAX-RS) 2.1 and Java Platform, Enterprise Edition (Java EE) 8 standards, it offers simplified JSON payloads and standard HTTP operations.
+The HCL Digital Experience (DX) Web Content Manager (WCM) API v3 provides REST access to WCM content, libraries, site areas, categories, taxonomies, presentation templates, components, content templates, project templates, projects, and references. Built on Java API for RESTful Web Services (JAX-RS) 2.1 and Java Platform, Enterprise Edition (Java EE) 8 standards, it offers simplified JSON payloads and standard HTTP operations.
 
 <div style="position: relative; padding-bottom: calc(56.885% + 41px); height: 0px; width: 100%;"><iframe src="https://demo.arcade.software/j90iWMzIAniKgYgMXAyY?embed&embed_mobile=tab&embed_desktop=inline&show_copy_link=true" title="Discover HCL DX WCM V3 APIs" frameborder="0" loading="lazy" webkitallowfullscreen mozallowfullscreen allowfullscreen allow="clipboard-write; autoplay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" ></iframe></div>
 
@@ -21,12 +21,30 @@ The HCL Digital Experience (DX) Web Content Manager (WCM) API v3 provides REST a
 
 ## Documentation
 
+- **[Quickstart: WCM REST API v3](quickstart_wcm_rest_v3.md)**  
+Try one simple call for each WCM REST API v3 resource area, with links to the detailed topics.
 - **[Enabling and disabling Web Content Manager REST API v3](../../cfg_dx_compose/enable_wcm_api_v3.md)**  
 Learn how to enable and disable the WCM REST API v3.
 - **[Configuring Web Content Manager REST API v3](configure_wcm_rest_v3.md)**  
 Learn how to enable, configure, and start using the WCM REST v3 APIs, including authentication methods and basic usage examples.
-- **[Using Web Content Manager REST API v3](use_wcm_rest_v3.md)**  
+- **[Using Web Content Manager REST API v3](use_wcm_rest_v3/index.md)**  
 Learn how to interact with WCM resources, execute queries, and apply best practices when using WCM REST API v3 endpoints.
+- **[Managing taxonomies with WCM REST API v3](use_wcm_rest_v3/taxonomies.md)**  
+Learn how to create, retrieve, list, update, and delete taxonomies.
+- **[Managing categories with WCM REST API v3](use_wcm_rest_v3/categories.md)**  
+Learn how to create, retrieve, list, update, and delete categories.
+- **[Managing presentation templates with WCM REST API v3](use_wcm_rest_v3/presentation_templates.md)**  
+Learn how to create, retrieve, list, update, and delete presentation templates.
+- **[Managing components with WCM REST API v3](use_wcm_rest_v3/components.md)**  
+Learn how to list, create, retrieve, update, and delete components.
+- **[Managing content templates with WCM REST API v3](use_wcm_rest_v3/content_templates.md)**  
+Learn how to use the content templates endpoints, including new-content and apply.
+- **[Managing project templates with WCM REST API v3](use_wcm_rest_v3/project_templates.md)**  
+Learn how to use the project templates endpoints.
+- **[Managing projects with WCM REST API v3](use_wcm_rest_v3/projects.md)**  
+Learn how to create projects, add and remove project items, and run project workflow actions.
+- **[Managing page references and item references with WCM REST API v3](use_wcm_rest_v3/references.md)**  
+Learn how to use the page references and item references endpoints.
 
 ## HCLSoftware U learning materials
 

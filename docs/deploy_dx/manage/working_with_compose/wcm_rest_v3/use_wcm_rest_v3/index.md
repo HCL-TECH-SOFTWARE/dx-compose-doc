@@ -8,7 +8,7 @@ This guide provides practical examples for using the WCM REST API v3 to manage W
 - Valid HCL DX credentials are available.
 - A basic understanding of REST APIs and HTTP methods is required.
 
-For authentication and endpoint details, refer to [Configuring Web Content Manager REST API v3](configure_wcm_rest_v3.md).
+For authentication and endpoint details, refer to [Configuring Web Content Manager REST API v3](../configure_wcm_rest_v3.md).
 
 ## API Explorer and `curl` requests
 
@@ -407,6 +407,14 @@ Response (412):
     ```
 
 ???+ info "Related information"
-    - [REST service for Web Content Manager v3](index.md)
-    - [Enabling and disabling WCM API v3](../../cfg_dx_compose/enable_wcm_api_v3.md)
-    - [Configuring WCM REST API v3](configure_wcm_rest_v3.md)
+    - [REST service for Web Content Manager v3](../index.md)
+    - [Enabling and disabling WCM API v3](../../../cfg_dx_compose/enable_wcm_api_v3.md)
+    - [Configuring WCM REST API v3](../configure_wcm_rest_v3.md)
+    - [Managing taxonomies with WCM REST API v3](taxonomies.md)
+    - [Managing categories with WCM REST API v3](categories.md)
+    - [Managing presentation templates with WCM REST API v3](presentation_templates.md)
+    - [Managing components with WCM REST API v3](components.md)
+    - [Managing content templates with WCM REST API v3](content_templates.md)
+    - [Managing project templates with WCM REST API v3](project_templates.md)
+    - [Managing projects with WCM REST API v3](projects.md)
+    - [Managing page references and item references with WCM REST API v3](references.md)

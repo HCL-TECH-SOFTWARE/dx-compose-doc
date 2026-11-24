@@ -99,7 +99,7 @@ All WCM API v3 list endpoints support standard query parameters:
 
 ## Usage examples
 
-For practical examples of using the WCM REST API v3, including CRUD operations, query parameters, and best practices, see [WCM REST API v3 Usage Examples](use_wcm_rest_v3.md).
+For practical examples of using the WCM REST API v3, including CRUD operations, query parameters, and best practices, see [WCM REST API v3 Usage Examples](use_wcm_rest_v3/index.md).
 
 ## Virtual portal support
 
@@ -224,7 +224,7 @@ Common HTTP status codes:
 
 ## Next steps
 
-- See [Using Web Content Manager REST API v3](use_wcm_rest_v3.md) for hands-on examples.
+- See [Using Web Content Manager REST API v3](use_wcm_rest_v3/index.md) for hands-on examples.
 - Try the API Explorer for the complete endpoint documentation.
 - Learn about [Enabling and disabling WCM API v3](../../cfg_dx_compose/enable_wcm_api_v3.md) if you need to disable or re-enable it.
 
