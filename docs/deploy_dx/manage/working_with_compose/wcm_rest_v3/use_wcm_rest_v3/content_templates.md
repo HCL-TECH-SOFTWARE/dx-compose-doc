@@ -13,7 +13,7 @@ Content templates (authoring templates) define the elements of the content that 
 
 - List, create, retrieve, replace, patch, and delete templates with `/content-templates` and `/content-templates/{id}`.
 - `GET /content-templates/{id}/new-content` returns a content skeleton based on the template. The skeleton has placeholder IDs and `"status": "Draft"`. Complete it and send it to `POST /contents` to create the content.
-- `POST /content-templates/{id}/apply` applies the current template definition to content that was created from it. The request options mirror the **Update items** choices in the authoring UI, for example `addNewElements`, `removeExistingElements`, `replaceChangedElements`, `saveItemsAsDraft`, and `saveInvalidItems`. The response reports item-level counters, such as the number of items updated, failed validation, or skipped. Refer to the `apply` request and response schemas in the API Explorer for every option and its default.
+- `POST /content-templates/{id}/apply` applies the current template definition to content that was created from it. The request options mirror the **Update items** choices in the authoring UI, for example `addNewElements`, `removeElements`, `replaceChangedElements`, `saveItemsAsDrafts`, and `saveInvalidItems`. The response reports item-level counters, such as the number of items updated, failed validation, or skipped. Refer to the `apply` request and response schemas in the API Explorer for every option and its default.
 
 ```bash
 curl -k -u user:password \

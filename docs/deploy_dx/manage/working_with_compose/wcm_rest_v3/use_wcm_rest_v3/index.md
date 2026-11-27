@@ -128,7 +128,7 @@ To update specific fields of a library using `PATCH`:
 # First, get the ETag
 ETAG=$(curl -s -I -k -u user:password \
   https://your-dx-host/dx/api/wcm/v3/libraries/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx | \
-  grep -i etag | cut -d' ' -f2 | tr -d '\r')
+  grep -i '^etag:' | cut -d' ' -f2 | tr -d '\r')
 
 # Then update with PATCH
 curl -k -u user:password \
@@ -200,7 +200,8 @@ curl -k -u user:password \
     "name": "welcome-article",
     "title": "Welcome Article",
     "libraryId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-    "siteAreaId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+    "siteAreaId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "contentType": "Article"
   }' \
   https://your-dx-host/dx/api/wcm/v3/contents
 ```
@@ -362,7 +363,7 @@ Response (412):
     # Good: Get ETag first
     ETAG=$(curl -s -I -k -u user:password \
       https://your-dx-host/dx/api/wcm/v3/libraries/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx | \
-      grep -i etag | cut -d' ' -f2 | tr -d '\r')
+      grep -i '^etag:' | cut -d' ' -f2 | tr -d '\r')
 
     curl -k -u user:password \
       -X PATCH \
@@ -376,6 +377,11 @@ Response (412):
 
     ```bash
     # Good: PATCH for partial update
+    # Refresh the ETag after any previous update
+    ETAG=$(curl -s -I -k -u user:password \
+      https://your-dx-host/dx/api/wcm/v3/libraries/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx | \
+      grep -i '^etag:' | cut -d' ' -f2 | tr -d '\r')
+
     curl -k -u user:password \
       -X PATCH \
       -H "Content-Type: application/merge-patch+json" \
