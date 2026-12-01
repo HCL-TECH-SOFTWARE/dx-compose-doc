@@ -12,6 +12,22 @@ The HCL Digital Experience (DX) Web Content Manager (WCM) API v3 provides REST a
 - Optimize HTTP operations using ETags, JSON Merge Patch (RFC 7396), and sparse fieldsets.
 - Test endpoints interactively using the API Explorer.
 
+## Comparing WCM REST API versions
+
+The following table compares WCM REST API v3 with the earlier [WCM REST v2](../../../../manage_content/wcm_development/wcm_rest_v2.md) and [WCM REST v1](https://help.hcl-software.com/digital-experience/9.5/latest/manage_content/wcm_development/wcm_rest/){target="_blank"} APIs.
+
+| Capability | WCM REST v1 | WCM REST v2 | WCM REST v3 |
+|---|---|---|---|
+| Payload format | XML (Atom), or JSON | JSON only | Simplified JSON without nested Atom format complexity |
+| API description | Help center documentation only, no OpenAPI specification: [v1 CRUD overview](https://help.hcl-software.com/digital-experience/8.5/wcm/wcm_rest_crud_overview.html){target="_blank"} | OpenAPI specification and an API explorer | OpenAPI 3.0 specification at `/dx/api/wcm/v3/specs/openapi.json` and an interactive API Explorer with request and response examples |
+| Base path | `/wps/mycontenthandler/wcmrest` | `/wps/mycontenthandler/wcmrest-v2` | `/dx/api/wcm/v3` |
+| Standards | Atom Publication Protocol | OpenAPI | JAX-RS 2.1, Java EE 8, and OpenAPI 3.0 |
+| Safe concurrent updates | ❌ | ❌ | ETags with `If-Match`, so an update to a changed resource is rejected with `412 Precondition Failed` |
+| Partial updates | ❌ (`PUT` only) | ❌ (`PUT` only) | JSON Merge Patch (RFC 7396) on supported resources |
+| Paging | `page` and `pagesize` parameters, with a total count | `offset` and `limit` (also `page` and `pageSize` in some endpoints), with a total count and a `next` link | `offset` and `limit`, or `page` and `pageSize`, with a `pagination` object and `self`, `first`, and `last` links |
+| Field selection | ❌ | ❌ | Sparse fieldsets with `fields` |
+| Error responses | XML `errors` with a message code | JSON `errors` with a message code | Structured JSON with `type`, `title`, `status`, `detail`, and `instance` |
+
 ## Prerequisites
 
 - HCL DX Compose Cumulative Fix (CF) 238 or a later version is installed in the target environment.
