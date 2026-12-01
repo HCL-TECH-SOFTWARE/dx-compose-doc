@@ -71,7 +71,6 @@ The following table lists the Secrets that the `hcl-dx-deployment` chart expects
 | `custom-credentials-iq-db` | `Opaque` | - `username`: DX IQ database username <br> - `password`: DX IQ database password | Persistence or Digital Asset Management is enabled (`applications.persistence` or `applications.digitalAssetManagement` is `true`), `networking.dxIqService` is not empty, and `security.iq.customDbSecret` is empty. | — |
 | `<release>-core-wps-sofy` | `Opaque` | - `username`: Portal administrator username displayed in the SoFy console <br> - `password`: Portal administrator password displayed in the SoFy console | Digital Asset Management is enabled (`applications.digitalAssetManagement` is `true`), and `global.sofySandboxContext` is set. | — |
 | `dx-shared-config-v1` | `Opaque` | - `ltpa.keys`: Lightweight Third-Party Authentication (LTPA) key-file content <br> - `ltpa.keys.password`: Key-file password | WebEngine is enabled (`applications.webEngine` is `true`), `incubator.enableConfigurationSharing` is `true`, and the custom LTPA Secret that you configured contains a nonempty `ltpa.keys` and `password`. | — |
-| `dx-tls-cert` | `kubernetes.io/tls` | - `tls.crt`: TLS certificate chain <br> - `tls.key`: TLS private key | HAProxy Secure Sockets Layer (SSL) is enabled (`networking.haproxy.ssl` is `true`), or an Ingress resource lists the Secret in `spec.tls[].secretName`. | This is the default name. To use a different name, set `networking.tlsCertSecret`. |
 
 !!!note
     The WebEngine Secrets `<release>-web-engine-dbdomain` and `<release>-web-engine-dbtype` are not affected by the offline rendering flag. The chart renders them automatically when WebEngine is enabled, so they are not in the table.
@@ -96,13 +95,18 @@ The following table lists the Secrets that the `hcl-dx-deployment` chart expects
 
     The command encodes each value once with `base64` before it passes the value to `--from-literal`. Kubernetes then encodes it a second time in `data`.
 
-- To create the HAProxy or Ingress TLS Secret:
+- To create the TLS Secret, which HAProxy and Ingress require:
 
     ```bash
     kubectl create secret tls dx-tls-cert -n <namespace> \
       --cert=/path/to/tls.crt \
       --key=/path/to/tls.key
     ```
+
+    !!!note
+        The Helm chart does not create this Secret, and `global.disableHelmLookupFunctions` does not affect it.
+
+    Create this Secret when HAProxy Secure Sockets Layer (SSL) is enabled (`networking.haproxy.ssl` is `true`) or when your Ingress resource lists it in `spec.tls[].secretName`. The default name is `dx-tls-cert`. To use a different name, set `networking.tlsCertSecret`.
 
 Repeat the `kubectl create secret` command for each applicable Secret in the [Secret requirements](#secret-requirements) table.
 
@@ -175,7 +179,7 @@ The following steps use Argo CD as a reference example. The same Helm values and
               webEngine:
                 host: "<your-dx-hostname>"
                 port: 443
-                ssl: "true"
+                ssl: true
               haproxy:
                 serviceType: LoadBalancer
                 ssl: true
