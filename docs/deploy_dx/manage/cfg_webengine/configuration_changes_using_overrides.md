@@ -9,24 +9,22 @@ The snippets are merged into the Open Liberty `server.xml` file. After making ch
 
 ## Configuring users or user groups
 
-The following sample snippet shows how to configure a DX WebEngine server to configure or override a user or a user group.
+The following sample snippet adds a user to the default administrator group. This grants the new user administrator access.
 
 ```yaml
 configOverrideFiles:
   user-overrides.xml: |
-    <server description="DX Web Engine server"> 
-      <basicRegistry id="basic" realm="defaultWIMFileBasedRealm"> 
-        <user name="wpsadmin" password="newPass" />
-        <user name="newuser1" password="password" />
-        <group name="wpsadmins" id="cn=wpsadmins,o=defaultWIMFileBasedRealm">
-          <member name="wpsadmin" />
+    <server description="DX Web Engine server">
+      <basicRegistry id="basic" realm="defaultWIMFileBasedRealm">
+        <user id="newuser1" name="newuser1" password="REPLACE_WITH_PASSWORD" />
+        <group id="default-admin-group" name="${DX_ADMIN_GROUP}">
+          <member id="newuser1-member" name="newuser1" />
         </group>
-        <group name="nonadmins" id="cn=nonadmins,o=defaultWIMFileBasedRealm">
-          <member name="newuser1" />
-        </group>
-      </basicRegistry> 
+      </basicRegistry>
     </server>
 ```
+
+When extending the default administrator group, use its fixed configuration ID, `default-admin-group`, regardless of the group name. To override the default administrator user or member, reuse `default-admin-user` or `default-admin-member`, respectively. Open Liberty does not substitute variables in `id` attributes.
 
 The name of the customization in the example (`user-overrides.xml`) can be any string. However, it is recommended that you use a name that describes the change it applies.
 

@@ -13,6 +13,21 @@ To deploy HCL DX Compose 9.5 using Docker Compose, refer to the following steps:
 
     You can find further instructions about how to use the DX Docker Compose scripts in the same repository.
 
+3. Before starting WebEngine, provision deployment-local LTPA material from the Docker Compose repository:
+
+	```bash
+	./load.sh <path-to-image-archives>
+	source ./set.sh
+	./provision-ltpa.sh
+	docker compose up -d
+	```
+
+	The provisioning script generates a random password and LTPA key file under `config/webengine/ltpa`. Re-running it preserves an existing complete pair. Partial state fails without replacement. The directory is ignored by Git and mounted read-only into WebEngine; generation uses a disposable container with an explicit command override. Do not copy these files into the image or commit them.
+
+	Retain the LTPA directory across container recreation. For intentional rotation, generate into a new directory, update the bind mount, and recreate WebEngine and any other SSO participants.
+
+	If the LTPA material is missing or incomplete, WebEngine fails during startup instead of using image-embedded credentials.
+
 ## HCLSoftware U learning materials
 
 !!!note

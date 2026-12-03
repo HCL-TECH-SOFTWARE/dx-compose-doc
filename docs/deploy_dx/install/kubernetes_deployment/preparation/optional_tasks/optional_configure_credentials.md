@@ -4,7 +4,7 @@ HCL Digital Experience Compose 9.5 uses several credentials in its deployment to
 
 ## Randomized passwords
 
-Upon initial deployment, passwords in HCL Digital Experience Compose 9.5 are randomized and stored in secrets. Retrieve the randomized credentials using the following commands:
+Upon initial deployment, most generated passwords in HCL Digital Experience Compose 9.5 are randomized and stored in secrets. WebEngine LTPA is an exception: its key file and password must be provisioned together in the WebEngine LTPA Secret. See [Configuring LTPA](./optional_configure_ltpa_key.md).
 
 To get the credentials for HCL Digital Experience WebEngine administrative access, use:
 ```bash
@@ -151,7 +151,7 @@ Here's a list of the required credential attributes for each application:
 |-----------------------------------------------|--------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------|-------------------|
 | WebEngine Credential secret | `security.webEngine.customWebEngineSecret` | `username`  <br> `password` | WebEngine |
 | WebEngine LDAP Credential secret | `configuration.webEngine.ldap.customLdapSecret` | `bindUser` <br> `bindPassword` | WebEngine |
-| [WebEngine LTPA Credential secret](./optional_configure_ltpa_key.md) | `configuration.webEngine.ltpa.customLtpaSecret` | `ltpa.version` <br> `ltpa.realm` <br> `ltpa.desKey` <br> `ltpa.privateKey` <br> `ltpa.publicKey` <br> `ltpa.password` | WebEngine |
+| [WebEngine LTPA Credential secret](./optional_configure_ltpa_key.md) | `configuration.webEngine.ltpa.customLtpaSecret` | `ltpa.keys` <br> `password` | WebEngine |
 | WebEngine Content AI Secret | `security.webEngine.customWebEngineContentAISecret` | `apiKey` | WebEngine |
 | DAM Plugin Google Vision Credential secret | `security.damPluginGoogleVision.customDamGoogleVisionSecret` | `authenticationKey` <br> `apiKey` | DAM Google Vision |
 | DAM Plugin Kaltura Credential secret | `security.damPluginKaltura.customDamKalturaSecret` | `authenticationKey` <br> `secretKey` | DAM Kaltura |
