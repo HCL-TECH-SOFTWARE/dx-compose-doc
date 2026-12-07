@@ -14,7 +14,7 @@ Search results are generated based on the keywords or phrases entered in the sea
 
 1. Log in to your HCL DX 9.5 platform then select **Web Content** from the side navigation panel. Alternatively, you can click the **Web Content** card from the Practitioner Studio homepage.
 
-    ![](../../assets/HCL_SearchV2_Authoring_Access_01.png "Log in to HCL Digital Experience 9.5 and Select Web Content from Practitioner Studio homepage")
+    ![](../../assets/HCL_SearchV2_Authoring_Access_01.png "Log in to HCL DX 9.5 and Select Web Content from Practitioner Studio homepage")
 
 2. In the side navigation panel, select **Authoring**.
 

@@ -17,7 +17,7 @@ Refer to the following steps to access Search V2 Authoring from the Practitioner
 
 1. Log in to your HCL DX 9.5 platform then select **Web Content** from the side navigation panel. Alternatively, you can click the **Web Content** card from the Practitioner Studio homepage.
 
-    ![](../../assets/HCL_SearchV2_Authoring_Access_01.png "Log in to HCL Digital Experience 9.5")
+    ![](../../assets/HCL_SearchV2_Authoring_Access_01.png "Log in to HCL DX 9.5")
 
 2. In side navigation panel, select **Authoring**.
 
