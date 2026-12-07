@@ -23,7 +23,7 @@ Search V2 components has two distinct types:
 
 ## Theme modules
 
-Search components are provided using theme modules, allowing users to create custom stylesheets for all components. This flexibility is ideal for adapting the search functionality to match your application's design. For more information about themes and skins in HCL Digital Experience (DX), refer to  [Developing themes and skins](../../../build_sites/themes_skins/index.md).
+Search components are provided using theme modules, allowing users to create custom stylesheets for all components. This flexibility is ideal for adapting the search functionality to match your application's design. For more information about themes and skins in Digital Experience (DX), refer to  [Developing themes and skins](../../../build_sites/themes_skins/index.md).
 
 ## Getting the default theme modules
 
