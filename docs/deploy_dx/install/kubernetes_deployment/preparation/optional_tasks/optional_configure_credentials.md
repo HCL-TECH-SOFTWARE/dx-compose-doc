@@ -4,7 +4,7 @@ HCL Digital Experience Compose 9.5 uses several credentials in its deployment to
 
 ## Randomized passwords
 
-Upon initial deployment, most generated passwords in HCL Digital Experience Compose 9.5 are randomized and stored in secrets. WebEngine LTPA is an exception: its key file and password must be provisioned together in the WebEngine LTPA Secret. See [Configuring LTPA](./optional_configure_ltpa_key.md).
+Upon initial deployment, most generated passwords in HCL Digital Experience Compose 9.5 are randomized and stored in Secrets. Helm-managed WebEngine LTPA provisioning creates and stores its key file and matching password together. If you supply your own LTPA pair, provision both in the WebEngine LTPA Secret. See [Configuring LTPA](./optional_configure_ltpa_key.md).
 
 To get the credentials for HCL Digital Experience WebEngine administrative access, use:
 ```bash
