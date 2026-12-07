@@ -23,7 +23,7 @@ Search V2 components has two distinct types:
 
 ## Theme modules
 
-Search components are provided using theme modules, allowing users to create custom stylesheets for all components. This flexibility is ideal for adapting the search functionality to match your application's design. For more information about themes and skins in DX, refer to  [Developing themes and skins](../../../build_sites/themes_skins/index.md).
+Search components are provided using theme modules, allowing users to create custom stylesheets for all components. This flexibility is ideal for adapting the search functionality to match your application's design. For more information about themes and skins in HCL Digital Experience (DX), refer to  [Developing themes and skins](../../../build_sites/themes_skins/index.md).
 
 ## Getting the default theme modules
 
@@ -31,7 +31,7 @@ You can use the default theme modules (CSS and JS files) provided to you as-is, 
 
 1. Log in to your HCL DX 9.5 platform then select **Themes** from the Practitioner Studio homepage or side navigation panel.
 
-    ![](../../../assets/HCL_Search_Get_Theme_Modules_01.png "Log in to HCL Digital Experience 9.5 and Go to the Themes page")
+    ![](../../../assets/HCL_Search_Get_Theme_Modules_01.png "Log in to HCL DX 9.5 and Go to the Themes page")
 
 2. In the side navigation panel, go to **Analyzer** then click **Examine modules**.
 
@@ -85,13 +85,13 @@ You can use the default theme modules (CSS and JS files) provided to you as-is, 
 
     See the sample view of the formatted `default.css` file.
 
-    ![](../../../assets/HCL_Search_Get_Theme_Modules_13.png "Log in to HCL Digital Experience 9.5 and Go to the Search V2 UI")
+    ![](../../../assets/HCL_Search_Get_Theme_Modules_13.png "Log in to HCL DX 9.5 and Go to the Search V2 UI")
 
 ## Communication between components using the Broadcast Channel API
 
 Search V2 utilizes the Broadcast Channel API for its components. The Broadcast Channel API provides real-time synchronization, updating search search results when a new query is entered. It has a decoupled design that allows FCC components to work independently and communicate without direct references.
 
-This API also enables seamless communication between different FCC components, even when they are placed in separate areas of your application such as themes, JSPs, portlets, or WCM. This functionality is already present in the provided JS theme module.
+This API also enables seamless communication between different FCC components, even when they are placed in separate areas of your application such as themes, JSPs, portlets, or Web Content Manager (WCM). This functionality is already present in the provided JS theme module.
 
 ## Localization strategy for AC web components
 

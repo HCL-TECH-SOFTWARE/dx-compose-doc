@@ -6,12 +6,12 @@ Review the current limitations and unsupported features for Search V2.
 
 Search V2 supports only the following content source types:
 
-- **WCM**
+- **Web Content Manager (WCM)**
 - **Portal**
 - **People** (for example, People Service)
 
 !!! note
-    Search V2 doesn't support content stored in the Digital Asset Management (DAM) repository.
+    Search V2 does not support content stored in the Digital Asset Management (DAM) repository.
 
 ## Pagination
 
