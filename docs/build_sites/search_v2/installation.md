@@ -12,18 +12,18 @@ Search V2 is an instance of a search integration portlet configured to point to 
 For container-based Helm deployment, you can configure the deployment `values.yaml` file to enable Search V2 by default.
 
 !!! important
-    Before you can enable Search V2, you need to install Search V2. For more information on how to install this feature, refer to [Installing Search V2](../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_install_new_search.md).
+    Before you can enable Search V2, you need to install Search V2. For more information on how to install this feature, refer to [Installing Search V2](https://help.hcl-software.com/digital-experience/9.5/latest/deployment/install/container/helm_deployment/preparation/optional_tasks/optional_install_new_search/){target="_blank"}.
 
 ## Enabling and disabling Search V2
 
 The `enable-search-v2` ConfigEngine task is not automatically executed. You can enable and disable this task by running `enable-search-v2` and `disable-search-v2` respectively. Once enabled, you can also use it after creating a Virtual Portal.
 
 !!! important
-    Before manually enabling Search V2, you need to enable Practitioner Studio. For more information on how to enable Practitioner Studio, refer to [Enabling Practitioner Studio](../../build_sites/practitioner_studio/working_with_ps/enable_prac_studio.md).
+    Before manually enabling Search V2, you need to enable Practitioner Studio. For more information on how to enable Practitioner Studio, refer to [Enabling Practitioner Studio](https://help.hcl-software.com/digital-experience/9.5/latest/build_sites/practitioner_studio/working_with_ps/enable_prac_studio/){target="_blank"}.
 
-For more information on how to do container-based Helm deployments, refer to [Deploying using Helm](../../deployment/install/container/helm_deployment/overview.md).
+For more information on how to do container-based Helm deployments, refer to [Deploying using Helm](https://help.hcl-software.com/digital-experience/9.5/latest/deployment/install/container/helm_deployment/overview/){target="_blank"}.
 
-For more information on how to run ConfigEngine tasks on container deployments, refer to [Running DX Core configuration tasks](../../deployment/manage/container_configuration/run_core_config_engine.md).
+For more information on how to run ConfigEngine tasks on container deployments, refer to [Running DX Core configuration tasks](https://help.hcl-software.com/digital-experience/9.5/latest/deployment/manage/container_configuration/run_core_config_engine/){target="_blank"}.
 
 ### Enabling Search V2
 
