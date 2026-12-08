@@ -4,7 +4,7 @@ This section provides steps on how to access the Search V2 page and portlet.
 
 ## Prerequisite
 
-You can enable Search V2. For instructions on how to install Search V2 manually on supported environments, refer to [Installing HCL DX 9.5 Search V2](./installation.md).
+You can enable Search V2. For instructions on how to install Search V2 manually on supported environments, refer to [Installing HCL DX Compose Search V2](./installation.md).
 
 After configuring the image in your HCL Digital Experience (DX) Compose deployment, you can access Search V2 from the Practitioner Studio interface.
 

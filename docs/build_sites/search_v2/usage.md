@@ -4,9 +4,9 @@ Generate search results from different content sources, such as Web Content Mana
 
 ## Prerequisites
 
-- You can enable Search V2. For instructions on how to manually install Search V2 on supported environments, refer to [Installing HCL DX 9.5 Search V2](./installation.md).
+- You can enable Search V2. For instructions on how to manually install Search V2 on supported environments, refer to [Installing HCL DX Compose Search V2](./installation.md).
 
-- For instructions on how to access the Search V2 UI, refer to [Accessing HCL DX 9.5 Search V2](./access.md).
+- For instructions on how to access the Search V2 UI, refer to [Accessing HCL DX Compose Search V2](./access.md).
 
 ## Generating a set of search results
 
