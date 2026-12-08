@@ -4,7 +4,7 @@ Use Search V2 Authoring to generate search results from a JCR content source. Th
 
 ## Prerequisites
 
-- Starting with HCL Digital Experience (DX) 9.5 CF227, you can enable Search V2 Authoring. For detailed instructions on manually installing Search V2 Authoring in supported environments, refer to [Installing and Deploying Search V2 Authoring](./installation.md).
+- You can enable Search V2 Authoring. For detailed instructions on manually installing Search V2 Authoring in supported environments, refer to [Installing and Deploying Search V2 Authoring](./installation.md).
 
 - For instructions on how to access the Search V2 Authoring UI, refer to [Accessing Search V2 Authoring](./access.md).
 
@@ -12,7 +12,7 @@ Use Search V2 Authoring to generate search results from a JCR content source. Th
 
 Search results are generated based on the keywords or phrases entered in the search input field. A JCR content source is pre-configured for use with Search V2 Authoring.
 
-1. Log in to your HCL DX 9.5 platform then select **Web Content** from the side navigation panel. Alternatively, you can click the **Web Content** card from the Practitioner Studio homepage.
+1. Log in to your HCL Digital Experience (DX) Compose platform then select **Web Content** from the side navigation panel. Alternatively, you can click the **Web Content** card from the Practitioner Studio homepage.
 
     ![](../../assets/HCL_SearchV2_Authoring_Access_01.png "Log in to HCL DX 9.5 and Select Web Content from Practitioner Studio homepage")
 
@@ -82,7 +82,7 @@ Search results are generated based on the keywords or phrases entered in the sea
 
 ## Deleting an item from search results
 
-Starting from CF229, you can now delete items from the search results. To delete an item, refer to the following steps:
+You can delete items from the search results. To delete an item, refer to the following steps:
 
 1. Hover over the search result item you want to delete, then click **More > Delete**.
 
@@ -114,7 +114,7 @@ Starting from CF229, you can now delete items from the search results. To delete
 
 ## Advanced Search Filter
 
-Beginning with CF230, the Advanced Search Filter feature allows you to refine search results by applying multiple filter criteria, such as Author, Status, and Last Modified. This functionality helps efficiently narrow down large data sets.
+The Advanced Search Filter feature allows you to refine search results by applying multiple filter criteria, such as Author, Status, and Last Modified. This functionality helps efficiently narrow down large data sets.
 
 1. To access the advanced search filters, click the **View filters** icon at the top-right corner of the page.
 

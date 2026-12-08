@@ -1,12 +1,12 @@
 # Search V2 Authoring
 
-Search V2 Authoring aims to replace the existing Authoring Search feature in HCL Digital Experience (DX). This feature introduces a new search interface along with a new backend service that utilizes OpenSearch to provide a seamless search experience.
+Search V2 Authoring aims to replace the existing Authoring Search feature in HCL Digital Experience (DX) Compose. This feature introduces a new search interface along with a new backend service that utilizes OpenSearch to provide a seamless search experience.
 
 ## Overview
 
 Search V2 Authoring provides the following functionalities:
 
-- Access the new Search page in DX after it has been enabled.
+- Access the new Search page in DX Compose after it has been enabled.
 - Perform searches using a query input field.
 - Display and sort search results in a datagrid with columns for title, name, status, author, last modified date, and location.
 - Open a search result item in Edit or Read mode within the same browser tab, while preserving the search results in a closed dialog.

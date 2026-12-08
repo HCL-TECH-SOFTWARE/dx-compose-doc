@@ -1,12 +1,12 @@
 # Troubleshooting Search V2 Authoring
 
-HCL Digital Experience (DX) log files record application events that are used for troubleshooting. The following sections describe two methods to enable logging and tracing for Search V2 Authoring to capture detailed information.
+HCL Digital Experience (DX) Compose log files record application events that are used for troubleshooting. The following sections describe two methods to enable logging and tracing for Search V2 Authoring to capture detailed information.
 
 ## Server-side tracing
 
-You can use a DX trace string to enable logging on the WebSphere Application Server for all users. The following trace strings can be used for different levels of logging. Keep in mind that DEBUG includes all INFO and ERROR messages, and INFO includes ERROR messages.
+You can use a DX Compose trace string to enable logging on the WebSphere Application Server for all users. The following trace strings can be used for different levels of logging. Keep in mind that DEBUG includes all INFO and ERROR messages, and INFO includes ERROR messages.
 
-1. Log in to your HCL DX environment as an administrator (wpdadmin).
+1. Log in to your HCL DX Compose environment as an administrator (wpdadmin).
 2. Navigate to **Administration > Tracing**.
 3. In the **Current trace settings:** text box, enter the following tracing string based on your troubleshooting needs:
     - **Full logging**: `hcl.logging.search-v2.DEBUG.client.*=all`

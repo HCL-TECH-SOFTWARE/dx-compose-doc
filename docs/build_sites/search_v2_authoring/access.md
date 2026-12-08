@@ -4,9 +4,9 @@ This section provides steps on how to access the Search V2 Authoring page and po
 
 ## Prerequisite
 
-Starting from HCL Digital Experience (DX) 9.5 CF227, you can enable Search V2 Authoring. For instructions on how to install Search V2 Authoring manually on supported environments, refer to [Installing Search V2 Authoring](./installation.md).
+You can enable Search V2 Authoring. For instructions on how to install Search V2 Authoring manually on supported environments, refer to [Installing Search V2 Authoring](./installation.md).
 
-After configuring the image in your HCL DX 9.5 CF227 deployment, you can access Search V2 Authoring from the Practitioner Studio interface.
+After configuring the image in your HCL Digital Experience (DX) Compose deployment, you can access Search V2 Authoring from the Practitioner Studio interface.
 
 !!! note
     You must be authenticated to access the SearchV2 Authoring page. The search results displayed will depend on your assigned user role.
@@ -15,7 +15,7 @@ After configuring the image in your HCL DX 9.5 CF227 deployment, you can access 
 
 Refer to the following steps to access Search V2 Authoring from the Practitioner Studio. 
 
-1. Log in to your HCL DX 9.5 platform then select **Web Content** from the side navigation panel. Alternatively, you can click the **Web Content** card from the Practitioner Studio homepage.
+1. Log in to your HCL DX Compose platform then select **Web Content** from the side navigation panel. Alternatively, you can click the **Web Content** card from the Practitioner Studio homepage.
 
     ![](../../assets/HCL_SearchV2_Authoring_Access_01.png "Log in to HCL DX 9.5")
 
