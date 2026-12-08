@@ -4,7 +4,7 @@ Generate search results from different content sources, such as Web Content Mana
 
 ## Prerequisites
 
-- Starting from HCL Digital Experience (DX) 9.5 CF224, you can enable Search V2. For instructions on how to manually install Search V2 on supported environments, refer to [Installing HCL DX 9.5 Search V2](./installation.md).
+- You can enable Search V2. For instructions on how to manually install Search V2 on supported environments, refer to [Installing HCL DX 9.5 Search V2](./installation.md).
 
 - For instructions on how to access the Search V2 UI, refer to [Accessing HCL DX 9.5 Search V2](./access.md).
 
@@ -12,7 +12,7 @@ Generate search results from different content sources, such as Web Content Mana
 
 A set of search results is generated based on the keywords or phrases you enter in the Search input field. You can get more specific results if you define the content source to search from and specify the attributes to search for, such as the title, description, type, or tags.
 
-1.  Log in to your HCL DX 9.5 platform then select **Search** from the Practitioner Studio homepage.
+1.  Log in to your HCL Digital Experience (DX) Compose platform then select **Search** from the Practitioner Studio homepage.
 
     ![](../../assets/HCL_DX_95_Practitioner_Studio_interface.png "Log in to HCL DX 9.5 and Go to the Search V2 UI")
 

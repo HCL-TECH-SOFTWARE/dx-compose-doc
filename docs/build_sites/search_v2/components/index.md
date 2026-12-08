@@ -23,13 +23,13 @@ Search V2 components has two distinct types:
 
 ## Theme modules
 
-Search components are provided using theme modules, allowing users to create custom stylesheets for all components. This flexibility is ideal for adapting the search functionality to match your application's design. For more information about themes and skins in Digital Experience (DX), refer to  [Developing themes and skins](https://help.hcl-software.com/digital-experience/9.5/latest/build_sites/themes_skins/){target="_blank"}.
+Search components are provided using theme modules, allowing users to create custom stylesheets for all components. This flexibility is ideal for adapting the search functionality to match your application's design. For more information about themes and skins in Digital Experience (DX) Compose, refer to  [Developing themes and skins](https://help.hcl-software.com/digital-experience/9.5/latest/build_sites/themes_skins/){target="_blank"}.
 
 ## Getting the default theme modules
 
-You can use the default theme modules (CSS and JS files) provided to you as-is, or customize it to suit your needs. Follow these steps to get the provided theme modules for the Search V2 UI on your own DX deployment instance.
+You can use the default theme modules (CSS and JS files) provided to you as-is, or customize it to suit your needs. Follow these steps to get the provided theme modules for the Search V2 UI on your own DX Compose deployment instance.
 
-1. Log in to your HCL DX 9.5 platform then select **Themes** from the Practitioner Studio homepage or side navigation panel.
+1. Log in to your HCL DX Compose platform then select **Themes** from the Practitioner Studio homepage or side navigation panel.
 
     ![](../../../assets/HCL_Search_Get_Theme_Modules_01.png "Log in to HCL DX 9.5 and Go to the Themes page")
 

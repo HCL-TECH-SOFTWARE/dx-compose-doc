@@ -4,16 +4,16 @@ This section provides steps on how to access the Search V2 page and portlet.
 
 ## Prerequisite
 
-Starting from HCL Digital Experience (DX) 9.5 CF224, you can enable Search V2. For instructions on how to install Search V2 manually on supported environments, refer to [Installing HCL DX 9.5 Search V2](./installation.md).
+You can enable Search V2. For instructions on how to install Search V2 manually on supported environments, refer to [Installing HCL DX 9.5 Search V2](./installation.md).
 
-After configuring the image in your HCL DX 9.5 CF224 deployment, you can access Search V2 from the Practitioner Studio interface.
+After configuring the image in your HCL Digital Experience (DX) Compose deployment, you can access Search V2 from the Practitioner Studio interface.
 
 !!! note
     You must be authenticated to use the Search page. The search results will vary based on your current user role.
 
 ## Accessing Search V2 from Practitioner Studio
 
-To access Search V2 from Practitioner Studio, log in to your HCL DX 9.5 platform, and perform a search from the Practitioner Studio homepage by entering your query and pressing Enter.
+To access Search V2 from Practitioner Studio, log in to your HCL DX Compose platform, and perform a search from the Practitioner Studio homepage by entering your query and pressing Enter.
 
 ![](../../assets/HCL_DX_95_Practitioner_Studio_search.png "Log in to HCL DX 9.5")
 

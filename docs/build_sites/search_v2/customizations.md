@@ -13,7 +13,7 @@ To provide a custom Cascading Style Sheets (CSS) theme module, there are two opt
 
 1. Create a new module under Practitioner Studio.
     1. Connect to the Core theme section using WebDAV. There are two options:
-        - Open the theme resources from your Digital Experience (DX) system using WebDAV to adjust some resources. For more information, see [Using WebDAV file store](https://help.hcl-software.com/digital-experience/9.5/latest/manage_content/wcm_delivery/webdav/administer_webdav/mash_webdav_store/){target="_blank"}.
+        - Open the theme resources from your Digital Experience (DX) Compose system using WebDAV to adjust some resources. For more information, see [Using WebDAV file store](https://help.hcl-software.com/digital-experience/9.5/latest/manage_content/wcm_delivery/webdav/administer_webdav/mash_webdav_store/){target="_blank"}.
         - You can also use the DXClient tool to connect to the Core theme section. For more information, see the topics [DXClient](https://help.hcl-software.com/digital-experience/9.5/latest/extend_dx/development_tools/dxclient/){target="_blank"} and [Themes artifacts](https://help.hcl-software.com/digital-experience/9.5/latest/extend_dx/development_tools/dxclient/dxclient_artifact_types/themes/){target="_blank"}.
 
     2. Create a new theme module.
@@ -47,7 +47,7 @@ To provide a custom Cascading Style Sheets (CSS) theme module, there are two opt
 
     Edit the `../PractitionerStudio/profiles/profile_search_v2.json` and add the new unique module ID to the profile.
 
-3. Open DX and start a new search.
+3. Open DX Compose and start a new search.
 
     Your styling overrides should be visible when you start a new search.
 
@@ -59,7 +59,7 @@ To provide a custom Cascading Style Sheets (CSS) theme module, there are two opt
 
 3. In Practitioner Studio, create a new module.
     1. Connect to the Core theme section using WebDAV. There are two options:
-        - Open the theme resources from your DX system using WebDAV to adjust some resources. For more information, see [Using WebDAV file store](https://help.hcl-software.com/digital-experience/9.5/latest/manage_content/wcm_delivery/webdav/administer_webdav/mash_webdav_store/){target="_blank"}.
+        - Open the theme resources from your DX Compose system using WebDAV to adjust some resources. For more information, see [Using WebDAV file store](https://help.hcl-software.com/digital-experience/9.5/latest/manage_content/wcm_delivery/webdav/administer_webdav/mash_webdav_store/){target="_blank"}.
         - You can also use the DXClient tool to connect to the Core theme section. For more information, see the topics [DXClient](https://help.hcl-software.com/digital-experience/9.5/latest/extend_dx/development_tools/dxclient/){target="_blank"} and [Themes artifacts](https://help.hcl-software.com/digital-experience/9.5/latest/extend_dx/development_tools/dxclient/dxclient_artifact_types/themes/){target="_blank"}.
 
     2. Create a new theme module.
@@ -93,7 +93,7 @@ To provide a custom Cascading Style Sheets (CSS) theme module, there are two opt
     
     Edit the `../PractitionerStudio/profiles/profile_search_v2.json` and replace the `dx_search_css` module ID with the new custom unique module ID.
 
-6. Open DX and start a new search.
+6. Open DX Compose and start a new search.
 
     Your styling changes should be visible when you start a new search.
 

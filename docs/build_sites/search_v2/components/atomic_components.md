@@ -1,6 +1,6 @@
 # Atomic Components
 
-Atomic Components (ACs) are reusable web components used across HCL Digital Experience (DX) products to provide a consistent user experience and design language.
+Atomic Components (ACs) are reusable web components used across HCL Digital Experience (DX) Compose products to provide a consistent user experience and design language.
 
 Search V2 consumes these components, and this page serves as an entry point to the latest documentation and a list of components used within Search v2.
 

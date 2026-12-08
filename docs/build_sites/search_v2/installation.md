@@ -3,11 +3,11 @@
 This section contains instructions on how to install and deploy the Search V2 application manually.
 
 !!! note
-    Starting from HCL Digital Experience (DX) 9.5 CF224, you can enable SearchV2 for container-based deployments.
+    You can enable SearchV2 for container-based deployments.
 
 ## Packaging, installing, and deploying design
 
-Search V2 is an instance of a search integration portlet configured to point to where the static assets such as Javascript, stylesheets, and HTML markup can be loaded from. You can enable or disable it using ConfigEngine tasks for container-based deployments. The enable task would deploy, configure the portlet, create the http outbound proxy policy so DX can fetch the assets, and then deploy the page.
+Search V2 is an instance of a search integration portlet configured to point to where the static assets such as Javascript, stylesheets, and HTML markup can be loaded from. You can enable or disable it using ConfigEngine tasks for container-based deployments. The enable task would deploy, configure the portlet, create the http outbound proxy policy so Digital Experience (DX) Compose can fetch the assets, and then deploy the page.
 
 For container-based Helm deployment, you can configure the deployment `values.yaml` file to enable Search V2 by default.
 
