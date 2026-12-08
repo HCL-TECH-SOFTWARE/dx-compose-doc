@@ -33,7 +33,7 @@ kubectl delete serviceaccount <release>-ltpa-bootstrap -n <namespace>
 
 Do not delete the retained LTPA Secret or its state ConfigMap during cleanup. GitOps deployment runners must execute Helm hooks and provide equivalent cleanup after failure, or use an external Secret.
 
-Production RBAC and admission policies must restrict who may create workloads, select service accounts and mount Secrets. Arbitrary pod-creation permission can let another workload use the bootstrap identity or mount keys directly. These namespace-wide restrictions are customer cluster policy; the chart does not revoke developers' permissions or introduce admission controllers.
+Production RBAC and admission policies must restrict who may create workloads, select service accounts and mount Secrets. Arbitrary pod-creation permission can let another workload use the bootstrap identity or mount keys directly. Exact-name permissions and immutable keys do not prevent credential reads or injection of a different valid pair during pending initialization. Before enabling automatic provisioning, apply and validate the [Kubernetes LTPA hardening controls](../../../../manage/cfg_webengine/configuration_changes_using_overrides.md#kubernetes-controls-for-automatic-ltpa-provisioning). These namespace-wide restrictions are customer cluster policy; the chart does not revoke developers' permissions or introduce admission controllers.
 
 Protect and back up the generated `<release>-webengine-ltpa` Secret and preserve its `<secret>-state` ConfigMap; long names are truncated. These resources have no Job owner reference and are retained across cleanup, rollback and uninstall. Helm records only the empty storage manifests, never generated keys or passwords. An interruption during initial provisioning can be retried while the owned pending state and Secret are retained; published keys are reused rather than replaced. Missing, invalid, unowned or identity-mismatched material fails closed. To recover lost keys, restore the backed-up pair into a new external Secret and configure `customLtpaSecret`; do not delete the state record to force regeneration. Automatic rotation is not provided. The Secret contains both keys and password, so protect access, encryption at rest and backups; the password is not a separate security boundary. Do not roll back to images that trust the old image-baked keys.
 
@@ -51,24 +51,48 @@ configuration:
 !!!note
     WebEngine does not support inline LTPA key values. Never put passwords or key material in Helm values or images.
 
-WebEngine application containers do not generate or reuse image-embedded LTPA keys. With automatic provisioning, the dedicated Helm Job prepares the Secret before application startup. Otherwise, provision the external Secret before installing or upgrading WebEngine. Direct local Liberty starts use the repository's runtime preparation target to generate local development material.
+WebEngine application containers do not generate or reuse image-embedded LTPA keys. With automatic provisioning, the dedicated Helm Job prepares the Secret before application startup. Otherwise, provision the external Secret before installing or upgrading WebEngine.
 
 ## Provisioning LTPA Keys
 
-To supply your own pair, use `securityUtility` from a compatible Liberty installation. You do not need the WebEngine image for key generation if you already have this utility. Generate keys on a trusted administration host; the tool accepts the password as a command-line argument, so keep shell tracing disabled and do not expose process arguments or logs. Do not generate keys during image builds, independently in each replica, or by printing key material to a terminal.
+Automatic Helm provisioning does not require these manual steps. To supply your own pair, use `securityUtility` from either a compatible Liberty installation or a running WebEngine pod. Use one generator only so all replicas receive the same pair. Generating from a pod requires an already-running WebEngine; for a fresh installation, automatic provisioning is the simplest option.
 
 ```bash
+set -euo pipefail
 umask 077
-WLP_HOME='/path/to/wlp'
 PROVISIONED_DIR="$(mktemp -d)"
 LTPA_PASSWORD="$(openssl rand -hex 32)"
 printf '%s' "$LTPA_PASSWORD" > "$PROVISIONED_DIR/password"
+```
+
+Choose one generation method:
+
+```bash
+# Option 1: a compatible Liberty installation
+WLP_HOME='/path/to/wlp'
 "$WLP_HOME/bin/securityUtility" createLTPAKeys \
   --password="$LTPA_PASSWORD" \
   --file="$PROVISIONED_DIR/ltpa.keys"
 ```
 
-The password file contains no trailing newline. Keep both files together in protected storage; do not print, commit, or include them in build contexts. If key generation fails, do not create a Secret from that directory.
+```bash
+# Option 2: one running WebEngine pod
+NAMESPACE='<namespace>'
+RELEASE='<release>'
+POD="${RELEASE}-web-engine-0"
+POD_KEY_FILE="/tmp/ltpa-keys-$$.xml"
+kubectl exec -n "$NAMESPACE" "$POD" -- \
+  /opt/openliberty/wlp/bin/securityUtility createLTPAKeys \
+  --password="$LTPA_PASSWORD" \
+  --file="$POD_KEY_FILE"
+
+kubectl exec -n "$NAMESPACE" "$POD" -- \
+  cat "$POD_KEY_FILE" > "$PROVISIONED_DIR/ltpa.keys"
+kubectl exec -n "$NAMESPACE" "$POD" -- rm -f "$POD_KEY_FILE"
+unset LTPA_PASSWORD
+```
+
+The password file contains no trailing newline. `securityUtility` receives the password as a command-line argument; keep shell tracing disabled and do not expose process arguments or logs. The pod option copies the generated key file directly to the protected local directory without printing it. Keep both files together in protected storage; do not print, commit, or include them in build contexts. If key generation or copying fails, do not create a Secret from that directory.
 
 ### Creating a Custom LTPA Secret for WebEngine
 
@@ -137,7 +161,7 @@ When WebEngine exports `dx-shared-config-v1`, upgrading the producer refreshes t
 ## Upgrade and rotation
 
 1. Back up the current deployment configuration securely and identify every SSO participant. Existing intentional customer keys are not automatically replaced.
-2. For deployments using automatic provisioning, the first migration from image-embedded keys generates a genuinely new pair automatically; existing sessions are invalidated and users must log in again. For customer-managed provisioning, generate genuinely new signing keys and a random password with a compatible Liberty `securityUtility`; changing only the password does not retire the old signing keys.
+2. For deployments using automatic provisioning, the first migration from image-embedded keys generates a genuinely new pair automatically; existing sessions are invalidated and users must log in again. For customer-managed provisioning, use the steps above to generate genuinely new signing keys and a random password; changing only the password does not retire the old signing keys.
 3. If using customer-managed provisioning or rotating keys, provision a new versioned Secret before the image/chart upgrade and update every participant to use the new pair. Remove obsolete `validationKeys` entries and customer overrides that continue trusting old keys.
 4. Run the Helm upgrade with the new Secret reference. For offline rendering with an unchanged Secret reference or shared-source configuration, explicitly recreate WebEngine pods after updating the Secret. Wait for `kubectl rollout status statefulset/<release>-web-engine -n <namespace>` and recreate all other SSO consumers' pods as appropriate.
 5. Verify that new logins work across intended participants and old cookies are rejected everywhere. Only then retire old Secrets and protected copies according to your retention policy. Do not restore image-embedded keys as a rollback shortcut.
