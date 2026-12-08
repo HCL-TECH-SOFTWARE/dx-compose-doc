@@ -140,8 +140,8 @@ Beginning with CF230, the Advanced Search Filter feature allows you to refine se
 
         For more information creating and adding user and group attributes, refer to the following topics:
 
-            - [Creating new users and groups](../../deployment/manage/security/people/authorization/users_and_groups/adctnewu.md)
-            - [Adding attributes](../../deployment/manage/security/people/authentication/user_registry/vmm_atts/add_attributes.md)
+            - [Creating new users and groups](https://help.hcl-software.com/digital-experience/9.5/latest/deployment/manage/security/people/authorization/users_and_groups/adctnewu/){target="_blank"}
+            - [Adding attributes](https://help.hcl-software.com/digital-experience/9.5/latest/deployment/manage/security/people/authentication/user_registry/vmm_atts/add_attributes/){target="_blank"}
 
         ![](../../assets/HCL_SearchV2_Authoring_Advance_Search_Author_Filter.png)
 

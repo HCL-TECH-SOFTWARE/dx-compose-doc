@@ -40,7 +40,7 @@ To ensure full accessibility on the Search page, users must enable keyboard navi
 !!! note "Important"
     Web Content Manager (WCM) does not instantly push deletion updates.
 
-- Deleted items might appear in search results until the next [crawler run](../search/searching_local_portal/srccrwlindxsite.md) updates the search index.  
+- Deleted items might appear in search results until the next [crawler run](https://help.hcl-software.com/digital-experience/9.5/latest/build_sites/search/searching_local_portal/srccrwlindxsite/){target="_blank"} updates the search index.  
 - The **Delete** feature is disabled while you are working on a project.
 
 ## Advanced search filters
