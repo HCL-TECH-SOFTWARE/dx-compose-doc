@@ -1,23 +1,40 @@
-# Managing page references and item references with WCM REST API v3
+# Managing references
 
-This guide describes how to use the Web Content Manager (WCM) REST API v3 page references and item references endpoints, which are new in CF240. For the basics (authentication, paging, fields, libraries, content, site areas, and search), refer to [Using Web Content Manager REST API v3](index.md). To try one call for each resource area, refer to the [Quickstart: WCM REST API v3](../quickstart_wcm_rest_v3.md).
+A reference links an item to another item or portal page. This guide shows how to list page references and item references with the Web Content Manager (WCM) REST API v3.
 
-!!!note
-    Replace the `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` placeholders with IDs from your DX Compose environment. Use IDs returned by create requests in subsequent calls. The canonical list of operations, schemas, and examples is the OpenAPI specification at `https://your-dx-host/dx/api/wcm/v3/specs/openapi.json`, which you can also browse in the API Explorer.
+## Endpoints
 
-## Operations at a glance
+| Method | Endpoint | Description |
+| ------ | -------- | ----------- |
+| `GET` | `/contents/{id}/page-references` | Returns the portal pages that reference a content item. |
+| `GET` | `/references` | Returns the items that reference a WCM item or that the WCM item references. |
 
-- `GET /contents/{id}/page-references`
-- `GET /references`
+## Listing page references
 
-- `GET /contents/{id}/page-references` lists the portal pages that reference a content item. It supports the `offset` and `limit` paging parameters. The result is an empty list when no page references the content.
-- `GET /references` lists the items that reference a WCM item (`direction=inbound`) or that the item references (`direction=outbound`). The required query parameter is `uuid`, which is the ID of the item. Other `direction` values return `400`.
+To list the portal pages that reference a content item:
 
 ```bash
 curl -k -u user:password \
-  "https://your-dx-host/dx/api/wcm/v3/references?uuid=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx&direction=inbound"
+  "https://your-dx-host/dx/api/wcm/v3/contents/<CONTENT_ID>/page-references?offset=0&limit=10"
 ```
 
+- `your-dx-host`: The DX Compose host name.
+- `<CONTENT_ID>`: The ID of the content item.
+
+This request supports `offset` and `limit`. For more information about the supported query parameters, refer to [Common query parameters](../configure_wcm_rest_v3.md#common-query-parameters). The API returns an empty list when no portal page references the content item.
+
+## Listing item references
+
+To list the items that reference a WCM item:
+
+```bash
+curl -k -u user:password \
+  "https://your-dx-host/dx/api/wcm/v3/references?uuid=<ITEM_ID>&direction=inbound"
+```
+
+- `your-dx-host`: The DX Compose host name.
+- `<ITEM_ID>`: (Required) The ID of the WCM item.
+- `direction`: The direction of the references. The accepted values are `inbound`, for the items that reference the WCM item, and `outbound`, for the items that the WCM item references. Any other value returns a `400` error.
+
 ???+ info "Related information"
-    - [Quickstart: WCM REST API v3](../quickstart_wcm_rest_v3.md)
-    - [Using Web Content Manager REST API v3](index.md)
+    [Managing WCM content](content.md)

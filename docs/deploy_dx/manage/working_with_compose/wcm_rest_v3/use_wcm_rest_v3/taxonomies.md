@@ -1,19 +1,65 @@
-# Managing taxonomies with WCM REST API v3
+# Managing taxonomies
 
-This guide shows how to create, retrieve, list, update, and delete taxonomies with the Web Content Manager (WCM) REST API v3. For the basics (authentication, paging, fields, libraries, content, site areas, and search), refer to [Using Web Content Manager REST API v3](index.md). To try one call for each resource area, refer to the [Quickstart: WCM REST API v3](../quickstart_wcm_rest_v3.md).
+A taxonomy is the top level of a category hierarchy. This guide shows how to create, retrieve, list, update, and delete taxonomies with the Web Content Manager (WCM) REST API v3.
 
-!!!note
-    Replace the `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` placeholders with IDs from your DX Compose environment. Use IDs returned by create requests in subsequent calls. The canonical list of operations, schemas, and examples is the OpenAPI specification at `https://your-dx-host/dx/api/wcm/v3/specs/openapi.json`, which you can also browse in the API Explorer.
+## Endpoints
 
-## Operations at a glance
+| Method | Endpoint | Description |
+| ------ | -------- | ----------- |
+| `GET` | `/taxonomies` | Lists taxonomies. |
+| `POST` | `/taxonomies` | Creates a taxonomy in a library. |
+| `GET` | `/taxonomies/{id}` | Returns a taxonomy by ID. |
+| `PUT` | `/taxonomies/{id}` | Replaces a taxonomy. |
+| `PATCH` | `/taxonomies/{id}` | Updates taxonomy properties you specify. |
+| `DELETE` | `/taxonomies/{id}` | Removes a taxonomy. |
 
-- `GET` and `POST /taxonomies`; `GET`, `PUT`, `PATCH`, and `DELETE /taxonomies/{id}`
+## Listing taxonomies
 
-`PUT` and `PATCH` require the `ETag` value from a previous `GET` in an `If-Match` header. A request without `If-Match` returns `428`, and a stale value returns `412`. For details, refer to [412 Precondition Failed (ETAG mismatch)](index.md#412-precondition-failed-etag-mismatch).
+To retrieve a list of the taxonomies in a library:
 
-A taxonomy is the top level of a category hierarchy. A taxonomy belongs to a library, so `libraryId` is required when you create one.
+```bash
+curl -k -u user:password \
+  "https://your-dx-host/dx/api/wcm/v3/taxonomies?libraryId=<LIBRARY_ID>&limit=10"
+```
+
+- `your-dx-host`: The DX Compose host name.
+- `<LIBRARY_ID>`: The ID of the library.
+
+This request supports `offset`, `limit`, `page`, `pageSize`, `libraryId`, `includeMetadata`, and `fields`. For more information about the supported query parameters, refer to [Common query parameters](../configure_wcm_rest_v3.md#common-query-parameters).
+
+## Retrieving a specific taxonomy
+
+To retrieve details of a specific taxonomy by ID:
+
+```bash
+curl -k -u user:password \
+  https://your-dx-host/dx/api/wcm/v3/taxonomies/<TAXONOMY_ID>
+```
+
+- `your-dx-host`: The DX Compose host name.
+- `<TAXONOMY_ID>`: The ID of the taxonomy.
+
+The API returns the taxonomy summary and an `ETag` header:
+
+```json
+{
+  "id": "<TAXONOMY_ID>",
+  "type": "Taxonomy",
+  "name": "product-categories",
+  "title": "Product Categories",
+  "description": "Product classification taxonomy",
+  "status": "PUBLISHED",
+  "libraryId": "<LIBRARY_ID>",
+  "libraryName": "web content",
+  "childIds": []
+}
+```
+
+`<LIBRARY_ID>`: The ID of the library that contains the taxonomy.
 
 ## Creating a taxonomy
+
+To create a taxonomy in a library:
 
 ```bash
 curl -k -u user:password \
@@ -23,86 +69,78 @@ curl -k -u user:password \
     "name": "product-categories",
     "title": "Product Categories",
     "description": "Product classification taxonomy",
-    "libraryId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+    "libraryId": "<LIBRARY_ID>"
   }' \
   https://your-dx-host/dx/api/wcm/v3/taxonomies
 ```
 
-Response (201 created, abbreviated). The `Location` and `ETag` response headers identify the new taxonomy and its version:
+- `your-dx-host`: The DX Compose host name.
+- `<LIBRARY_ID>`: (Required) The ID of the library that the taxonomy belongs to.
+
+The API returns `201 Created` and the new taxonomy. The `Location` and `ETag` response headers identify the taxonomy and its version:
 
 ```json
 {
-  "id": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+  "id": "<TAXONOMY_ID>",
   "type": "Taxonomy",
   "name": "product-categories",
   "title": { "lang": "en", "value": "Product Categories" },
   "description": { "lang": "en", "value": "Product classification taxonomy" },
   "status": "PUBLISHED",
-  "libraryId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+  "libraryId": "<LIBRARY_ID>",
   "libraryName": "web content",
   "version": 1
 }
 ```
 
-You can also set `lang`, or provide `displayTitle`, `titleTextProviderName`, and `titleTextProviderKey` to use a National Language Support (NLS) text provider for the title. A second taxonomy with the same `name` in the same library returns `409`.
+`<TAXONOMY_ID>`: The ID of the new taxonomy.
 
-## Listing and retrieving taxonomies
-
-```bash
-# List the taxonomies in a library
-curl -k -u user:password \
-  "https://your-dx-host/dx/api/wcm/v3/taxonomies?libraryId=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx&limit=10"
-
-# Retrieve one taxonomy
-curl -k -u user:password \
-  https://your-dx-host/dx/api/wcm/v3/taxonomies/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-```
-
-A `GET` by ID returns the compact summary and an `ETag` header:
-
-```json
-{
-  "id": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-  "type": "Taxonomy",
-  "name": "product-categories",
-  "title": "Product Categories",
-  "description": "Product classification taxonomy",
-  "status": "PUBLISHED",
-  "libraryId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-  "libraryName": "web content",
-  "childIds": []
-}
-```
-
-The list supports `offset`, `limit`, `page`, `pageSize`, `libraryId`, `includeMetadata`, and `fields`.
+!!!note
+    - To use a National Language Support (NLS) text provider for the title, provide `displayTitle`, `titleTextProviderName`, and `titleTextProviderKey`.
+    - A second taxonomy with the same `name` in the same library returns a `409` error.
 
 ## Updating a taxonomy
+
+To update a taxonomy using `PUT`:
 
 ```bash
 curl -k -u user:password \
   -X PUT \
   -H "Content-Type: application/json" \
-  -H 'If-Match: "xxxxxxxxxxxxxxxx"' \
+  -H 'If-Match: "<ETAG>"' \
   -d '{
     "name": "product-categories",
     "title": "Product Categories",
     "description": "Updated product classification taxonomy"
   }' \
-  https://your-dx-host/dx/api/wcm/v3/taxonomies/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+  https://your-dx-host/dx/api/wcm/v3/taxonomies/<TAXONOMY_ID>
 ```
 
-The response is `200` with the updated taxonomy, an incremented `version`, and a new `ETag` header. Use `PATCH` with only the changed properties to leave other properties untouched.
+- `your-dx-host`: The DX Compose host name.
+- `<ETAG>`: The `ETag` value from a previous `GET` of the taxonomy.
+- `<TAXONOMY_ID>`: The ID of the taxonomy.
+
+!!!note
+    A request without `If-Match` returns a `428 Precondition Required` error, and a stale `ETag` value returns a `412 Precondition Failed` error. For more information, refer to [HTTP status codes](../troubleshooting.md#http-status-codes).
+
+The API returns `200 OK`, the updated taxonomy with an incremented `version`, and a new `ETag` header.
+
+To update a taxonomy without changing other properties, use `PATCH` with only the updated properties.
 
 ## Deleting a taxonomy
+
+To delete a taxonomy:
 
 ```bash
 curl -k -u user:password \
   -X DELETE \
-  https://your-dx-host/dx/api/wcm/v3/taxonomies/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+  https://your-dx-host/dx/api/wcm/v3/taxonomies/<TAXONOMY_ID>
 ```
 
-The response is `204` with no body. A later `GET` returns `404`.
+- `your-dx-host`: The DX Compose host name.
+- `<TAXONOMY_ID>`: The ID of the taxonomy.
+
+The API returns `204 No Content`. A `GET` request for the deleted taxonomy then returns `404 Not Found`.
 
 ???+ info "Related information"
-    - [Quickstart: WCM REST API v3](../quickstart_wcm_rest_v3.md)
-    - [Using Web Content Manager REST API v3](index.md)
+    [Managing categories](categories.md)

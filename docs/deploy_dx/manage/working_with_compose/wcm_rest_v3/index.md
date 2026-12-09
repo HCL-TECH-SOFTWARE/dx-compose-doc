@@ -14,18 +14,18 @@ The HCL Digital Experience (DX) Web Content Manager (WCM) API v3 provides REST a
 
 ## Comparing WCM REST API versions
 
-The following table compares WCM REST API v3 with the earlier [WCM REST v2](../../../../manage_content/wcm_development/wcm_rest_v2.md) and [WCM REST v1](https://help.hcl-software.com/digital-experience/9.5/latest/manage_content/wcm_development/wcm_rest/){target="_blank"} APIs.
+The following table compares WCM REST v3 with [WCM REST v1](https://help.hcl-software.com/digital-experience/9.5/latest/manage_content/wcm_development/wcm_rest/){target="_blank"} and [WCM REST v2](../../../../manage_content/wcm_development/wcm_rest_v2.md) APIs.
 
 | Capability | WCM REST v1 | WCM REST v2 | WCM REST v3 |
-|---|---|---|---|
-| Payload format | XML (Atom), or JSON | JSON only | Simplified JSON without nested Atom format complexity |
-| API description | Help center documentation only, no OpenAPI specification: [v1 CRUD overview](https://help.hcl-software.com/digital-experience/8.5/wcm/wcm_rest_crud_overview.html){target="_blank"} | OpenAPI specification and an API explorer | OpenAPI 3.0 specification at `/dx/api/wcm/v3/specs/openapi.json` and an interactive API Explorer with request and response examples |
+|------------|-------------|-------------|-------------|
+| Payload format | XML (Atom) or JSON | JSON only | Simplified JSON without nested Atom format complexity |
+| API description | Help center documentation only (no OpenAPI specification), as described in [How to use REST with Web Content Manager items](https://help.hcl-software.com/digital-experience/8.5/wcm/wcm_rest_crud_overview.html){target="_blank"} | OpenAPI specification and an API Explorer | OpenAPI 3.0 specification at `/dx/api/wcm/v3/specs/openapi.json` and an interactive API Explorer with request and response examples |
 | Base path | `/wps/mycontenthandler/wcmrest` | `/wps/mycontenthandler/wcmrest-v2` | `/dx/api/wcm/v3` |
 | Standards | Atom Publication Protocol | OpenAPI | JAX-RS 2.1, Java EE 8, and OpenAPI 3.0 |
-| Safe concurrent updates | ❌ | ❌ | ETags with `If-Match`, so an update to a changed resource is rejected with `412 Precondition Failed` |
-| Partial updates | ❌ (`PUT` only) | ❌ (`PUT` only) | JSON Merge Patch (RFC 7396) on supported resources |
-| Paging | `page` and `pagesize` parameters, with a total count | `offset` and `limit` (also `page` and `pageSize` in some endpoints), with a total count and a `next` link | `offset` and `limit`, or `page` and `pageSize`, with a `pagination` object and `self`, `first`, and `last` links |
-| Field selection | ❌ | ❌ | Sparse fieldsets with `fields` |
+| Safe concurrent updates | Not supported | Not supported | ETags with `If-Match`, so the API rejects updates to changed resources with `412 Precondition Failed` |
+| Partial updates | Not supported (`PUT` only) | Not supported (`PUT` only) | JSON Merge Patch (RFC 7396) on supported resources |
+| Paging | `page` and `pagesize` parameters, with a total count | `offset` and `limit` (`page` and `pageSize` are also supported in some endpoints), with a total count and a `next` link | `offset` and `limit`, or `page` and `pageSize`, with a `pagination` object and `self`, `first`, and `last` links |
+| Field selection | Not supported | Not supported | Sparse fieldsets with `fields` |
 | Error responses | XML `errors` with a message code | JSON `errors` with a message code | Structured JSON with `type`, `title`, `status`, `detail`, and `instance` |
 
 ## Prerequisites
@@ -39,28 +39,16 @@ The following table compares WCM REST API v3 with the earlier [WCM REST v2](../.
 
 - **[Quickstart: WCM REST API v3](quickstart_wcm_rest_v3.md)**  
 Try one simple call for each WCM REST API v3 resource area, with links to the detailed topics.
-- **[Enabling and disabling Web Content Manager REST API v3](../../cfg_dx_compose/enable_wcm_api_v3.md)**  
+- **[Enabling and disabling WCM REST API v3](../../cfg_dx_compose/enable_wcm_api_v3.md)**  
 Learn how to enable and disable the WCM REST API v3.
-- **[Configuring Web Content Manager REST API v3](configure_wcm_rest_v3.md)**  
+- **[Configuring WCM REST API v3](configure_wcm_rest_v3.md)**  
 Learn how to enable, configure, and start using the WCM REST v3 APIs, including authentication methods and basic usage examples.
-- **[Using Web Content Manager REST API v3](use_wcm_rest_v3/index.md)**  
+- **[Using WCM REST API v3](use_wcm_rest_v3/index.md)**  
 Learn how to interact with WCM resources, execute queries, and apply best practices when using WCM REST API v3 endpoints.
-- **[Managing taxonomies with WCM REST API v3](use_wcm_rest_v3/taxonomies.md)**  
-Learn how to create, retrieve, list, update, and delete taxonomies.
-- **[Managing categories with WCM REST API v3](use_wcm_rest_v3/categories.md)**  
-Learn how to create, retrieve, list, update, and delete categories.
-- **[Managing presentation templates with WCM REST API v3](use_wcm_rest_v3/presentation_templates.md)**  
-Learn how to create, retrieve, list, update, and delete presentation templates.
-- **[Managing components with WCM REST API v3](use_wcm_rest_v3/components.md)**  
-Learn how to list, create, retrieve, update, and delete components.
-- **[Managing content templates with WCM REST API v3](use_wcm_rest_v3/content_templates.md)**  
-Learn how to use the content templates endpoints, including new-content and apply.
-- **[Managing project templates with WCM REST API v3](use_wcm_rest_v3/project_templates.md)**  
-Learn how to use the project templates endpoints.
-- **[Managing projects with WCM REST API v3](use_wcm_rest_v3/projects.md)**  
-Learn how to create projects, add and remove project items, and run project workflow actions.
-- **[Managing page references and item references with WCM REST API v3](use_wcm_rest_v3/references.md)**  
-Learn how to use the page references and item references endpoints.
+- **[Troubleshooting WCM REST API v3](troubleshooting.md)**  
+Learn about the error format, common HTTP status codes, and how to resolve `404` and `412` errors.
+- **[WCM REST API v3 limitations](limitations.md)**  
+Learn about the known limitations of WCM REST API v3.
 
 ## HCLSoftware U learning materials
 
@@ -70,6 +58,6 @@ Learn how to use the page references and item references endpoints.
 For an introduction to the WCM V3 API, go to the [What’s New in DX CF238 interactive lesson](https://hclsoftwareu.hcl-software.com/component/axs/?view=sso_config&id=4&forward=https%3A%2F%2Fhclsoftwareu.hcl-software.com%2Fcourses%2Flesson%2F%3Fid%3D4727){target="_blank"}.
 
 ???+ info "Related information"
-    - [REST service for Web Content Manager v2](../../../../manage_content/wcm_development/wcm_rest_v2.md)
+    - [REST service for WCM v2 APIs](../../../../manage_content/wcm_development/wcm_rest_v2.md)
     - [REST service for Web Content Manager v1](https://help.hcl-software.com/digital-experience/9.5/latest/manage_content/wcm_development/wcm_rest/){target="_blank"}
     - [HCL Experience API](https://help.hcl-software.com/digital-experience/9.5/latest/extend_dx/apis/hcl_experience_api/){target="_blank"}

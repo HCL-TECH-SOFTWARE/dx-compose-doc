@@ -1,19 +1,72 @@
-# Managing categories with WCM REST API v3
+# Managing categories
 
-This guide shows how to create, retrieve, list, update, and delete categories with the Web Content Manager (WCM) REST API v3. For the basics (authentication, paging, fields, libraries, content, site areas, and search), refer to [Using Web Content Manager REST API v3](index.md). To try one call for each resource area, refer to the [Quickstart: WCM REST API v3](../quickstart_wcm_rest_v3.md).
+A category is created under a taxonomy or under another category. This guide shows how to create, retrieve, list, update, and delete categories with the Web Content Manager (WCM) REST API v3.
 
-!!!note
-    Replace the `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` placeholders with IDs from your DX Compose environment. Use IDs returned by create requests in subsequent calls. The canonical list of operations, schemas, and examples is the OpenAPI specification at `https://your-dx-host/dx/api/wcm/v3/specs/openapi.json`, which you can also browse in the API Explorer.
+## Endpoints
 
-## Operations at a glance
+| Method | Endpoint | Description |
+| ------ | -------- | ----------- |
+| `GET` | `/categories` | Lists categories. |
+| `POST` | `/categories` | Creates a category under a taxonomy or another category. |
+| `GET` | `/categories/{id}` | Returns a category by ID. |
+| `PUT` | `/categories/{id}` | Replaces a category. |
+| `PATCH` | `/categories/{id}` | Updates category properties you specify. |
+| `DELETE` | `/categories/{id}` | Removes a category. |
 
-- `GET` and `POST /categories`; `GET`, `PUT`, `PATCH`, and `DELETE /categories/{id}`
+## Listing categories
 
-`PUT` and `PATCH` require the `ETag` value from a previous `GET` in an `If-Match` header. A request without `If-Match` returns `428`, and a stale value returns `412`. For details, refer to [412 Precondition Failed (ETAG mismatch)](index.md#412-precondition-failed-etag-mismatch).
+To retrieve a list of the categories in a taxonomy:
 
-A category is created under a taxonomy or under another category. Set `parentId` to the ID of the parent (a taxonomy or a category). `parentId` is required; a request without it returns `400` with a violation on the `parentId` field.
+```bash
+curl -k -u user:password \
+  "https://your-dx-host/dx/api/wcm/v3/categories?taxonomyId=<TAXONOMY_ID>&limit=10"
+```
+
+- `your-dx-host`: The DX Compose host name.
+- `<TAXONOMY_ID>`: The ID of the taxonomy.
+
+This request supports `offset`, `limit`, `page`, `pageSize`, `libraryId`, `taxonomyId`, `includeMetadata`, and `fields`. For more information about the supported query parameters, refer to [Common query parameters](../configure_wcm_rest_v3.md#common-query-parameters).
+
+## Retrieving a specific category
+
+To retrieve details of a specific category by ID:
+
+```bash
+curl -k -u user:password \
+  https://your-dx-host/dx/api/wcm/v3/categories/<CATEGORY_ID>
+```
+
+- `your-dx-host`: The DX Compose host name.
+- `<CATEGORY_ID>`: The ID of the category.
+
+The API returns the category summary, an `ETag` header, and `links` to the item, its library, and its parent:
+
+```json
+{
+  "id": "<CATEGORY_ID>",
+  "type": "Category",
+  "name": "smartphones",
+  "title": "Smartphones",
+  "description": "Mobile phones and accessories",
+  "status": "PUBLISHED",
+  "libraryId": "<LIBRARY_ID>",
+  "libraryName": "web content",
+  "parentId": "<PARENT_ID>",
+  "parentType": "CATEGORY",
+  "links": [
+    { "rel": "self", "href": "/dx/api/wcm/v3/categories/<CATEGORY_ID>", "type": "application/json" },
+    { "rel": "library", "href": "/dx/api/wcm/v3/libraries/<LIBRARY_ID>", "type": "application/json" },
+    { "rel": "parent", "href": "/dx/api/wcm/v3/categories/<PARENT_ID>", "type": "application/json" }
+  ]
+}
+```
+
+- `<LIBRARY_ID>`: The ID of the library that contains the category.
+- `<PARENT_ID>`: The ID of the parent category.
 
 ## Creating a category under a taxonomy
+
+To create a category under a taxonomy:
 
 ```bash
 curl -k -u user:password \
@@ -23,31 +76,37 @@ curl -k -u user:password \
     "name": "electronics",
     "title": "Electronics",
     "description": "Electronic products category",
-    "parentId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+    "parentId": "<PARENT_ID>"
   }' \
   https://your-dx-host/dx/api/wcm/v3/categories
 ```
 
-Response (201 created, abbreviated):
+- `your-dx-host`: The DX Compose host name.
+- `<PARENT_ID>`: (Required) The ID of the taxonomy that contains the category. A request that omits `parentId` returns a `400` error that identifies `parentId` as the invalid field.
+
+The API returns `201 Created` and the new category:
 
 ```json
 {
-  "id": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+  "id": "<CATEGORY_ID>",
   "type": "Category",
   "name": "electronics",
   "title": { "lang": "en", "value": "Electronics" },
   "description": { "lang": "en", "value": "Electronic products category" },
   "status": "PUBLISHED",
-  "libraryId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+  "libraryId": "<LIBRARY_ID>",
   "libraryName": "web content",
-  "parentId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+  "parentId": "<PARENT_ID>",
   "parentType": "TAXONOMY"
 }
 ```
 
+- `<CATEGORY_ID>`: The ID of the new category.
+- `<LIBRARY_ID>`: The ID of the library that contains the category.
+
 ## Creating a nested category
 
-To nest a category, set `parentId` to the ID of an existing category. You can also set `lang`.
+To nest a category, set `parentId` to the ID of an existing category:
 
 ```bash
 curl -k -u user:password \
@@ -57,70 +116,56 @@ curl -k -u user:password \
     "name": "smartphones",
     "title": "Smartphones",
     "description": "Mobile phones and accessories",
-    "parentId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+    "parentId": "<PARENT_ID>"
   }' \
   https://your-dx-host/dx/api/wcm/v3/categories
 ```
 
-The response has `"parentType": "CATEGORY"`.
+- `your-dx-host`: The DX Compose host name.
+- `<PARENT_ID>`: (Required) The ID of the category that contains the new category.
 
-## Listing and retrieving categories
+The API returns `201 Created` and the new category with `"parentType": "CATEGORY"`.
 
-```bash
-# List the categories in a taxonomy
-curl -k -u user:password \
-  "https://your-dx-host/dx/api/wcm/v3/categories?taxonomyId=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx&limit=10"
+## Updating a category
 
-# Retrieve one category
-curl -k -u user:password \
-  https://your-dx-host/dx/api/wcm/v3/categories/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-```
-
-The list supports `offset`, `limit`, `page`, `pageSize`, `libraryId`, `taxonomyId`, `includeMetadata`, and `fields`. A `GET` by ID returns the summary, an `ETag` header, and `links` to the item, its library, and its parent:
-
-```json
-{
-  "id": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-  "type": "Category",
-  "name": "smartphones",
-  "title": "Smartphones",
-  "description": "Mobile phones and accessories",
-  "status": "PUBLISHED",
-  "libraryId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-  "libraryName": "web content",
-  "parentId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-  "parentType": "CATEGORY",
-  "links": [
-    { "rel": "self", "href": "/dx/api/wcm/v3/categories/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx", "type": "application/json" },
-    { "rel": "library", "href": "/dx/api/wcm/v3/libraries/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx", "type": "application/json" },
-    { "rel": "parent", "href": "/dx/api/wcm/v3/categories/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx", "type": "application/json" }
-  ]
-}
-```
-
-## Updating and deleting a category
+To update a category using `PUT`:
 
 ```bash
-# Update
 curl -k -u user:password \
   -X PUT \
   -H "Content-Type: application/json" \
-  -H 'If-Match: "xxxxxxxxxxxxxxxx"' \
+  -H 'If-Match: "<ETAG>"' \
   -d '{
     "name": "smartphones",
     "title": "Smartphones",
     "description": "Updated smartphones category"
   }' \
-  https://your-dx-host/dx/api/wcm/v3/categories/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-
-# Delete
-curl -k -u user:password \
-  -X DELETE \
-  https://your-dx-host/dx/api/wcm/v3/categories/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+  https://your-dx-host/dx/api/wcm/v3/categories/<CATEGORY_ID>
 ```
 
-The update returns `200` with the updated category and a new `ETag` header. The delete returns `204`, and a later `GET` returns `404`.
+- `your-dx-host`: The DX Compose host name.
+- `<ETAG>`: The `ETag` value from a previous `GET` of the category.
+- `<CATEGORY_ID>`: The ID of the category.
+
+!!!note
+    A request without `If-Match` returns a `428 Precondition Required` error, and a stale `ETag` value returns a `412 Precondition Failed` error. For more information, refer to [HTTP status codes](../troubleshooting.md#http-status-codes).
+
+The API returns `200 OK`, the updated category, and a new `ETag` header.
+
+## Deleting a category
+
+To delete a category:
+
+```bash
+curl -k -u user:password \
+  -X DELETE \
+  https://your-dx-host/dx/api/wcm/v3/categories/<CATEGORY_ID>
+```
+
+- `your-dx-host`: The DX Compose host name.
+- `<CATEGORY_ID>`: The ID of the category.
+
+The API returns `204 No Content`. A `GET` request for the deleted category then returns `404 Not Found`.
 
 ???+ info "Related information"
-    - [Quickstart: WCM REST API v3](../quickstart_wcm_rest_v3.md)
-    - [Using Web Content Manager REST API v3](index.md)
+    [Managing taxonomies](taxonomies.md)

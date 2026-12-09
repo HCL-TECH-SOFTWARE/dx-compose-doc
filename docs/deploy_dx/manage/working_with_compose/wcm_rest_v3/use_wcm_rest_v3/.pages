@@ -1,5 +1,10 @@
+title: Using WCM REST API v3
 nav:
     - index.md
+    - libraries.md
+    - site_areas.md
+    - content.md
+    - search.md
     - taxonomies.md
     - categories.md
     - presentation_templates.md

@@ -1,19 +1,64 @@
-# Managing presentation templates with WCM REST API v3
+# Managing presentation templates
 
-This guide shows how to create, retrieve, list, update, and delete presentation templates with the Web Content Manager (WCM) REST API v3. For the basics (authentication, paging, fields, libraries, content, site areas, and search), refer to [Using Web Content Manager REST API v3](index.md). To try one call for each resource area, refer to the [Quickstart: WCM REST API v3](../quickstart_wcm_rest_v3.md).
+A presentation template holds the markup that renders content. This guide shows how to create, retrieve, list, update, and delete presentation templates with the Web Content Manager (WCM) REST API v3.
 
-!!!note
-    Replace the `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` placeholders with IDs from your DX Compose environment. Use IDs returned by create requests in subsequent calls. The canonical list of operations, schemas, and examples is the OpenAPI specification at `https://your-dx-host/dx/api/wcm/v3/specs/openapi.json`, which you can also browse in the API Explorer.
+## Endpoints
 
-## Operations at a glance
+| Method | Endpoint | Description |
+| ------ | -------- | ----------- |
+| `GET` | `/presentation-templates` | Lists presentation templates. |
+| `POST` | `/presentation-templates` | Creates a presentation template in a library. |
+| `GET` | `/presentation-templates/{id}` | Returns a presentation template by ID. |
+| `PUT` | `/presentation-templates/{id}` | Replaces a presentation template. |
+| `PATCH` | `/presentation-templates/{id}` | Updates presentation template properties you specify. |
+| `DELETE` | `/presentation-templates/{id}` | Removes a presentation template. |
 
-- `GET` and `POST /presentation-templates`; `GET`, `PUT`, `PATCH`, and `DELETE /presentation-templates/{id}`
+## Listing presentation templates
 
-`PUT` and `PATCH` require the `ETag` value from a previous `GET` in an `If-Match` header. A request without `If-Match` returns `428`, and a stale value returns `412`. For details, refer to [412 Precondition Failed (ETAG mismatch)](index.md#412-precondition-failed-etag-mismatch).
+To retrieve a list of the presentation templates in a library:
 
-A presentation template holds the markup that renders content. It belongs to a library, so `libraryId` is required when you create one. The markup goes in `content`, with a MIME `type` and a `value`.
+```bash
+curl -k -u user:password \
+  "https://your-dx-host/dx/api/wcm/v3/presentation-templates?libraryId=<LIBRARY_ID>&limit=10"
+```
+
+- `your-dx-host`: The DX Compose host name.
+- `<LIBRARY_ID>`: The ID of the library.
+
+This request supports `offset`, `limit`, `page`, `pageSize`, `libraryId`, `status`, `includeMetadata`, and `fields`. For more information about the supported query parameters, refer to [Common query parameters](../configure_wcm_rest_v3.md#common-query-parameters).
+
+## Retrieving a specific presentation template
+
+To retrieve details of a specific presentation template by ID:
+
+```bash
+curl -k -u user:password \
+  https://your-dx-host/dx/api/wcm/v3/presentation-templates/<PRESENTATION_TEMPLATE_ID>
+```
+
+- `your-dx-host`: The DX Compose host name.
+- `<PRESENTATION_TEMPLATE_ID>`: The ID of the presentation template.
+
+The API returns the presentation template summary and an `ETag` header. The summary does not include `content`:
+
+```json
+{
+  "id": "<PRESENTATION_TEMPLATE_ID>",
+  "name": "article-template",
+  "type": "PresentationTemplate",
+  "status": "PUBLISHED",
+  "title": { "lang": "en", "value": "Article Template" },
+  "description": { "lang": "en", "value": "Default template for articles" },
+  "libraryId": "<LIBRARY_ID>",
+  "libraryName": "web content"
+}
+```
+
+`<LIBRARY_ID>`: The ID of the library that contains the presentation template.
 
 ## Creating a presentation template
+
+To create a presentation template in a library:
 
 ```bash
 curl -k -u user:password \
@@ -21,7 +66,7 @@ curl -k -u user:password \
   -H "Content-Type: application/json" \
   -d '{
     "name": "article-template",
-    "libraryId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "libraryId": "<LIBRARY_ID>",
     "title": "Article Template",
     "description": "Default template for articles",
     "content": {
@@ -33,16 +78,23 @@ curl -k -u user:password \
   https://your-dx-host/dx/api/wcm/v3/presentation-templates
 ```
 
-Response (201 created, abbreviated):
+- `your-dx-host`: The DX Compose host name.
+- `<LIBRARY_ID>`: (Required) The ID of the library that the presentation template belongs to.
+- `content`: The markup of the presentation template, with a MIME `type` and a `value`.
+
+!!!note
+    To set workflow settings for the presentation template, add a `workflow` object with `workflowId`, `publishDate`, or `expiryDate`. Use the ID of a workflow from your environment as `workflowId`.
+
+The API returns `201 Created` and the new presentation template:
 
 ```json
 {
-  "id": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+  "id": "<PRESENTATION_TEMPLATE_ID>",
   "name": "article-template",
   "type": "PresentationTemplate",
   "title": { "lang": "en", "value": "Article Template" },
   "description": { "lang": "en", "value": "Default template for articles" },
-  "libraryId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+  "libraryId": "<LIBRARY_ID>",
   "libraryName": "web content",
   "status": "PUBLISHED",
   "content": {
@@ -53,55 +105,28 @@ Response (201 created, abbreviated):
 }
 ```
 
-You can also add a `workflow` object, for example with `workflowId`, `publishDate`, or `expiryDate`. Replace the workflow ID with a workflow from your environment.
+`<PRESENTATION_TEMPLATE_ID>`: The ID of the new presentation template.
 
-## Listing and retrieving presentation templates
+## Updating a presentation template
 
-```bash
-# List the presentation templates in a library
-curl -k -u user:password \
-  "https://your-dx-host/dx/api/wcm/v3/presentation-templates?libraryId=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx&limit=10"
-
-# Retrieve one presentation template
-curl -k -u user:password \
-  https://your-dx-host/dx/api/wcm/v3/presentation-templates/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-```
-
-The list supports `offset`, `limit`, `page`, `pageSize`, `libraryId`, `status`, `includeMetadata`, and `fields`. A `GET` by ID returns the summary and an `ETag` header. The summary does not include `content`:
-
-```json
-{
-  "id": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-  "name": "article-template",
-  "type": "PresentationTemplate",
-  "status": "PUBLISHED",
-  "title": { "lang": "en", "value": "Article Template" },
-  "description": { "lang": "en", "value": "Default template for articles" },
-  "libraryId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-  "libraryName": "web content"
-}
-```
-
-## Updating and deleting a presentation template
-
-`PATCH` changes only the properties that you send:
+To update specific properties of a presentation template using `PATCH`:
 
 ```bash
 curl -k -u user:password \
   -X PATCH \
   -H "Content-Type: application/json" \
-  -H 'If-Match: "xxxxxxxxxxxxxxxx"' \
+  -H 'If-Match: "<ETAG>"' \
   -d '{ "title": "Updated Article Template" }' \
-  https://your-dx-host/dx/api/wcm/v3/presentation-templates/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+  https://your-dx-host/dx/api/wcm/v3/presentation-templates/<PRESENTATION_TEMPLATE_ID>
 ```
 
-`PUT` replaces the template. Use the `ETag` header from the previous response:
+To replace a presentation template using `PUT`:
 
 ```bash
 curl -k -u user:password \
   -X PUT \
   -H "Content-Type: application/json" \
-  -H 'If-Match: "xxxxxxxxxxxxxxxx"' \
+  -H 'If-Match: "<ETAG>"' \
   -d '{
     "name": "article-template",
     "title": "Updated Article Template",
@@ -112,11 +137,33 @@ curl -k -u user:password \
     },
     "processConnectTags": false
   }' \
-  https://your-dx-host/dx/api/wcm/v3/presentation-templates/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+  https://your-dx-host/dx/api/wcm/v3/presentation-templates/<PRESENTATION_TEMPLATE_ID>
 ```
 
-Both requests return `200` with the updated template and a new `ETag` header. To delete a template, send `DELETE /presentation-templates/{id}`. The response is `204`, and a later `GET` returns `404`.
+- `your-dx-host`: The DX Compose host name.
+- `<ETAG>`: The `ETag` value from a previous `GET` of the presentation template.
+- `<PRESENTATION_TEMPLATE_ID>`: The ID of the presentation template.
+
+!!!note
+    A request without `If-Match` returns a `428 Precondition Required` error, and a stale `ETag` value returns a `412 Precondition Failed` error. For more information, refer to [HTTP status codes](../troubleshooting.md#http-status-codes).
+
+For both requests, the API returns `200 OK`, the updated presentation template, and a new `ETag` header.
+
+## Deleting a presentation template
+
+To delete a presentation template:
+
+```bash
+curl -k -u user:password \
+  -X DELETE \
+  https://your-dx-host/dx/api/wcm/v3/presentation-templates/<PRESENTATION_TEMPLATE_ID>
+```
+
+- `your-dx-host`: The DX Compose host name.
+- `<PRESENTATION_TEMPLATE_ID>`: The ID of the presentation template.
+
+The API returns `204 No Content`. A `GET` request for the deleted presentation template then returns `404 Not Found`.
 
 ???+ info "Related information"
-    - [Quickstart: WCM REST API v3](../quickstart_wcm_rest_v3.md)
-    - [Using Web Content Manager REST API v3](index.md)
+    - [Managing components](components.md)
+    - [Managing WCM content](content.md)

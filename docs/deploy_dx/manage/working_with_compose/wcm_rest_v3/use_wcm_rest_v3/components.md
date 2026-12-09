@@ -1,26 +1,76 @@
-# Managing components with WCM REST API v3
+# Managing components
 
-This guide describes how to use the Web Content Manager (WCM) REST API v3 components endpoints, which are new in CF240. For the basics (authentication, paging, fields, libraries, content, site areas, and search), refer to [Using Web Content Manager REST API v3](index.md). To try one call for each resource area, refer to the [Quickstart: WCM REST API v3](../quickstart_wcm_rest_v3.md).
+Components are reusable building blocks that content can reference. This guide shows how to create, retrieve, list, update, and delete components with the Web Content Manager (WCM) REST API v3.
+
+## Endpoints
+
+| Method | Endpoint | Description |
+| ------ | -------- | ----------- |
+| `GET` | `/components` | Lists components. |
+| `POST` | `/components` | Creates a component. |
+| `GET` | `/components/{id}` | Returns a component by ID. |
+| `PUT` | `/components/{id}` | Replaces a component. |
+| `PATCH` | `/components/{id}` | Updates component properties you specify. |
+| `DELETE` | `/components/{id}` | Removes a component. |
+
+`PUT` and `PATCH` require the `ETag` value from a previous `GET` of the component in an `If-Match` header.
 
 !!!note
-    Replace the `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` placeholders with IDs from your DX Compose environment. Use IDs returned by create requests in subsequent calls. The canonical list of operations, schemas, and examples is the OpenAPI specification at `https://your-dx-host/dx/api/wcm/v3/specs/openapi.json`, which you can also browse in the API Explorer.
-
-## Operations at a glance
-
-- `GET /components`, `POST /components`, `GET`, `PUT`, `PATCH`, and `DELETE /components/{id}`
-
-Components are reusable building blocks that content can reference. The API supports these component types: `Image`, `Menu`, `Navigator`, `RichText`, `ShortText`, and `Stylesheet`. Set the `type` property when you create a component. The type-specific properties go in the `data` object.
+    A request without `If-Match` returns a `428 Precondition Required` error, and a stale `ETag` value returns a `412 Precondition Failed` error. For more information, refer to [HTTP status codes](../troubleshooting.md#http-status-codes).
 
 ## Listing components
 
+To retrieve a list of the short text components in a library:
+
 ```bash
 curl -k -u user:password \
-  "https://your-dx-host/dx/api/wcm/v3/components?libraryId=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx&type=ShortText&limit=10"
+  "https://your-dx-host/dx/api/wcm/v3/components?libraryId=<LIBRARY_ID>&type=ShortText&limit=10"
 ```
 
-The supported query parameters are `libraryId`, `type`, `offset`, `limit`, and `includeMetadata`.
+- `your-dx-host`: The DX Compose host name.
+- `<LIBRARY_ID>`: The ID of the library.
 
-## Creating a component
+This request supports `libraryId`, `type`, `offset`, `limit`, and `includeMetadata`. For more information about the supported query parameters, refer to [Common query parameters](../configure_wcm_rest_v3.md#common-query-parameters).
+
+## Retrieving a specific component
+
+To retrieve details of a specific component by ID:
+
+```bash
+curl -k -u user:password \
+  https://your-dx-host/dx/api/wcm/v3/components/<COMPONENT_ID>
+```
+
+- `your-dx-host`: The DX Compose host name.
+- `<COMPONENT_ID>`: The ID of the component.
+
+The API returns the component summary (`id`, `name`, `type`, `title`, `status`, `libraryId`, `libraryName`, `path`, and `lastModified`).
+
+## Creating components
+
+The API supports the following component types. Set `type` to one of these values and put the type-specific properties in the `data` object:
+
+- [Short text](#short-text-component)
+- [Rich text](#rich-text-component)
+- [Image](#image-component)
+- [Stylesheet](#stylesheet-component)
+- [Navigator](#navigator-component)
+- [Menu](#menu-component)
+
+The `data` properties depend on the component type:
+
+| Type | `data` properties |
+|------|-------------------|
+| `ShortText` | `text` (at most 250 characters) |
+| `RichText` | `text` |
+| `Image` | `fileName`, `alternateText`, `imageWidth`, `imageHeight`, `imageBorder`, `htmlTagName`, `resourceBinary` (Base64, write-only), `resourceUri` (read-only) |
+| `Stylesheet` | `mediaType`, `styleSheetType`, `title`, `fileName`, `content` |
+| `Navigator` | `startType`, `selectedStartArea`, `includeStart`, `ancestorLevel`, `descendantLevel`, `precedingSiblingsLevel`, `postSiblingsLevel`, `showSite`, `showContent`, `expandCurrent`, `expandToCurrent`, `queryStringOverride`, `queryString`, `resultsPerPage`, `startPage`, `maxPages`, `readAheadPages`, and layout properties |
+| `Menu` | `sortKeyOne`, `sortKeyTwo`, `sortKeyThree`, `ascendingOrder`, `ascendingOrder1stKey`, `ascendingOrder2ndKey`, `ascendingOrder3rdKey`, `siteAreas`, `templates`, `categories`, `keywords`, `excludeCurrentContent`, `includeCategoryAncestors`, `includeCategoryDescendants`, `includeAllCategories`, `resultsPerPage`, `startPage`, `maxPages`, `readAheadPages`, and layout properties |
+
+<!-- are these values explained further in other pages? what are layout properties?is the list of data properties correct or are we missing something? -->
+
+### Short text component
 
 To create a short text component:
 
@@ -32,17 +82,20 @@ curl -k -u user:password \
     "name": "greeting",
     "title": { "lang": "en", "value": "Greeting" },
     "type": "ShortText",
-    "libraryId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "libraryId": "<LIBRARY_ID>",
     "data": { "text": "Hello" }
   }' \
   https://your-dx-host/dx/api/wcm/v3/components
 ```
 
-Response (201 created, abbreviated):
+- `your-dx-host`: The DX Compose host name.
+- `<LIBRARY_ID>`: The ID of the library that the component belongs to.
+
+The API returns `201 Created` and the new component:
 
 ```json
 {
-  "id": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+  "id": "<COMPONENT_ID>",
   "name": "greeting",
   "type": "ShortText",
   "status": "PUBLISHED",
@@ -50,33 +103,16 @@ Response (201 created, abbreviated):
 }
 ```
 
-The `data` properties depend on the component type:
-
-| Type | `data` properties |
-|---|---|
-| `ShortText` | `text` (at most 250 characters) |
-| `RichText` | `text` |
-| `Image` | `fileName`, `alternateText`, `imageWidth`, `imageHeight`, `imageBorder`, `htmlTagName`, `resourceBinary` (Base64, write-only), `resourceUri` (read-only) |
-| `Stylesheet` | `mediaType`, `styleSheetType`, `title`, `fileName`, `content` |
-| `Navigator` | `startType`, `selectedStartArea`, `includeStart`, `ancestorLevel`, `descendantLevel`, `precedingSiblingsLevel`, `postSiblingsLevel`, `showSite`, `showContent`, `expandCurrent`, `expandToCurrent`, `queryStringOverride`, `queryString`, layout properties, and paging properties |
-| `Menu` | sort keys and sort order flags, `siteAreas`, `templates`, `categories`, `keywords`, category inclusion flags, layout properties, and paging properties |
-
-Accepted values for enumerated properties:
-
-- `styleSheetType`: `Preferred`, `Alternate`, `Persistent`.
-- `mediaType`: `Unspecified`, `Aural`, `Braille`, `Handheld`, `Print`, `Projection`, `Screen`, `TTY`, `TV`, `All`.
-- `startType`: `TOP`, `CURRENT_CONTENT`, `CURRENT_SITEAREA`, `SELECTED`, `PORTAL_CONTEXT`, `PORTAL_MAPPING`, `QUERY_STRING`.
-
-An unsupported value returns `400` with a message such as `Invalid mediaType: Bogus`. Values are case-sensitive. A `ShortText` value longer than 250 characters returns `400` (`text length cannot exceed 250 characters`).
+`<COMPONENT_ID>`: The ID of the new component.
 
 !!!note
-    A Navigator created with `startType` `CURRENT_SITEAREA` returns the value `CURRENT_SITE_AREA` in the response.
+    A `text` value longer than 250 characters returns a `400` error with the message `text length cannot exceed 250 characters`.
 
-## Creating components of other types
-
-The request has the same shape for every type. Only `type` and `data` change. The following examples create one component of each of the other types.
+For more information about the `data` properties of a short text component, refer to [Creating components](#creating-components).
 
 ### Rich text component
+
+To create a rich text component:
 
 ```bash
 curl -k -u user:password \
@@ -86,27 +122,36 @@ curl -k -u user:password \
     "name": "welcome-text",
     "title": { "lang": "en", "value": "Welcome text" },
     "type": "RichText",
-    "libraryId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "libraryId": "<LIBRARY_ID>",
     "data": { "text": "<p>Hello <strong>world</strong></p>" }
   }' \
   https://your-dx-host/dx/api/wcm/v3/components
 ```
 
-Response (201 created, abbreviated):
+- `your-dx-host`: The DX Compose host name.
+- `<LIBRARY_ID>`: The ID of the library that the component belongs to.
+
+The API returns `201 Created` and the new component:
 
 ```json
 {
-  "id": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+  "id": "<COMPONENT_ID>",
   "name": "welcome-text",
   "title": { "lang": "en", "value": "Welcome text" },
   "type": "RichText",
-  "libraryId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+  "libraryId": "<LIBRARY_ID>",
   "status": "PUBLISHED",
   "data": { "text": "<p>Hello <strong>world</strong></p>" }
 }
 ```
 
+`<COMPONENT_ID>`: The ID of the new component.
+
+For more information about the `data` properties of a rich text component, refer to [Creating components](#creating-components).
+
 ### Image component
+
+To create an image component:
 
 ```bash
 curl -k -u user:password \
@@ -116,7 +161,7 @@ curl -k -u user:password \
     "name": "site-icon",
     "title": { "lang": "en", "value": "Site icon" },
     "type": "Image",
-    "libraryId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "libraryId": "<LIBRARY_ID>",
     "data": {
       "fileName": "icon.png",
       "imageBorder": 0,
@@ -129,15 +174,18 @@ curl -k -u user:password \
   https://your-dx-host/dx/api/wcm/v3/components
 ```
 
-Response (201 created, abbreviated):
+- `your-dx-host`: The DX Compose host name.
+- `<LIBRARY_ID>`: The ID of the library that the component belongs to.
+
+The API returns `201 Created` and the new component. The `data` object in the response does not include `fileName`:
 
 ```json
 {
-  "id": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+  "id": "<COMPONENT_ID>",
   "name": "site-icon",
   "title": { "lang": "en", "value": "Site icon" },
   "type": "Image",
-  "libraryId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+  "libraryId": "<LIBRARY_ID>",
   "status": "PUBLISHED",
   "data": {
     "imageBorder": 0,
@@ -149,11 +197,13 @@ Response (201 created, abbreviated):
 }
 ```
 
-The response `data` does not include `fileName`.
+`<COMPONENT_ID>`: The ID of the new component.
+
+For more information about the `data` properties of an image component, refer to [Creating components](#creating-components).
 
 ### Stylesheet component
 
-The `mediaType` and `styleSheetType` values must come from the lists of accepted values in this topic. The values are case-sensitive: `Screen` is accepted, and `screen` returns `400` with `Invalid mediaType: screen`.
+To create a stylesheet component:
 
 ```bash
 curl -k -u user:password \
@@ -163,7 +213,7 @@ curl -k -u user:password \
     "name": "site-style",
     "title": { "lang": "en", "value": "Site style" },
     "type": "Stylesheet",
-    "libraryId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "libraryId": "<LIBRARY_ID>",
     "data": {
       "mediaType": "Screen",
       "styleSheetType": "Preferred",
@@ -175,15 +225,23 @@ curl -k -u user:password \
   https://your-dx-host/dx/api/wcm/v3/components
 ```
 
-Response (201 created, abbreviated):
+- `your-dx-host`: The DX Compose host name.
+- `<LIBRARY_ID>`: The ID of the library that the component belongs to.
+- `mediaType`: The media type of the stylesheet. The accepted values are `Unspecified`, `Aural`, `Braille`, `Handheld`, `Print`, `Projection`, `Screen`, `TTY`, `TV`, and `All`.
+- `styleSheetType`: The type of the stylesheet. The accepted values are `Preferred`, `Alternate`, and `Persistent`.
+
+!!!note
+    Values are case-sensitive. For example, `Screen` is accepted, and `screen` returns a `400` error with the message `Invalid mediaType: screen`.
+
+The API returns `201 Created` and the new component:
 
 ```json
 {
-  "id": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+  "id": "<COMPONENT_ID>",
   "name": "site-style",
   "title": { "lang": "en", "value": "Site style" },
   "type": "Stylesheet",
-  "libraryId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+  "libraryId": "<LIBRARY_ID>",
   "status": "PUBLISHED",
   "data": {
     "mediaType": "Screen",
@@ -195,7 +253,13 @@ Response (201 created, abbreviated):
 }
 ```
 
+`<COMPONENT_ID>`: The ID of the new component.
+
+For more information about the `data` properties of a stylesheet component, refer to [Creating components](#creating-components).
+
 ### Navigator component
+
+To create a navigator component:
 
 ```bash
 curl -k -u user:password \
@@ -205,7 +269,7 @@ curl -k -u user:password \
     "name": "site-navigator",
     "title": { "lang": "en", "value": "Site navigator" },
     "type": "Navigator",
-    "libraryId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "libraryId": "<LIBRARY_ID>",
     "data": {
       "startType": "CURRENT_SITEAREA",
       "includeStart": true,
@@ -218,15 +282,22 @@ curl -k -u user:password \
   https://your-dx-host/dx/api/wcm/v3/components
 ```
 
-Response (201 created, abbreviated):
+- `your-dx-host`: The DX Compose host name.
+- `<LIBRARY_ID>`: The ID of the library that the component belongs to.
+- `startType`: The start type of the navigator. The accepted values are `TOP`, `CURRENT_CONTENT`, `CURRENT_SITEAREA`, `SELECTED`, `PORTAL_CONTEXT`, `PORTAL_MAPPING`, and `QUERY_STRING`.
+
+!!!note
+    Values are case-sensitive. An unsupported value returns a `400` error.
+
+The API returns `201 Created` and the new component. The response includes defaults for the `data` properties that you did not send:
 
 ```json
 {
-  "id": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+  "id": "<COMPONENT_ID>",
   "name": "site-navigator",
   "title": { "lang": "en", "value": "Site navigator" },
   "type": "Navigator",
-  "libraryId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+  "libraryId": "<LIBRARY_ID>",
   "status": "PUBLISHED",
   "data": {
     "startType": "CURRENT_SITE_AREA",
@@ -249,9 +320,14 @@ Response (201 created, abbreviated):
 }
 ```
 
-The response returns `startType` as `CURRENT_SITE_AREA`, although you send `CURRENT_SITEAREA`. The response also includes defaults for the properties that you did not send.
+- `<COMPONENT_ID>`: The ID of the new component.
+- `CURRENT_SITE_AREA`: The value that the response returns when `startType` is `CURRENT_SITEAREA`.
+
+For more information about the `data` properties of a navigator component, refer to [Creating components](#creating-components).
 
 ### Menu component
+
+To create a menu component:
 
 ```bash
 curl -k -u user:password \
@@ -261,7 +337,7 @@ curl -k -u user:password \
     "name": "site-menu",
     "title": { "lang": "en", "value": "Site menu" },
     "type": "Menu",
-    "libraryId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "libraryId": "<LIBRARY_ID>",
     "data": {
       "sortKeyOne": "title",
       "ascendingOrder": true,
@@ -272,15 +348,18 @@ curl -k -u user:password \
   https://your-dx-host/dx/api/wcm/v3/components
 ```
 
-Response (201 created, abbreviated):
+- `your-dx-host`: The DX Compose host name.
+- `<LIBRARY_ID>`: The ID of the library that the component belongs to.
+
+The API returns `201 Created` and the new component. The response includes defaults for the `data` properties that you did not send:
 
 ```json
 {
-  "id": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+  "id": "<COMPONENT_ID>",
   "name": "site-menu",
   "title": { "lang": "en", "value": "Site menu" },
   "type": "Menu",
-  "libraryId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+  "libraryId": "<LIBRARY_ID>",
   "status": "PUBLISHED",
   "data": {
     "sortKeyOne": "title",
@@ -302,14 +381,24 @@ Response (201 created, abbreviated):
 }
 ```
 
-The response includes defaults for the properties that you did not send.
+`<COMPONENT_ID>`: The ID of the new component.
 
-## Retrieving, updating, and deleting a component
+For more information about the `data` properties of a menu component, refer to [Creating components](#creating-components).
 
-- `GET /components/{id}` returns the component summary (`id`, `name`, `type`, `title`, `status`, `libraryId`, `libraryName`, `path`, and `lastModified`).
-- `PUT` replaces a component. `PATCH` changes only the properties that you send. Send the `ETag` value from a previous `GET` in an `If-Match` header, as described in [Using Web Content Manager REST API v3](index.md#412-precondition-failed-etag-mismatch).
-- `DELETE` removes a component and returns `204`.
+## Deleting a component
+
+To delete a component:
+
+```bash
+curl -k -u user:password \
+  -X DELETE \
+  https://your-dx-host/dx/api/wcm/v3/components/<COMPONENT_ID>
+```
+
+- `your-dx-host`: The DX Compose host name.
+- `<COMPONENT_ID>`: The ID of the component.
+
+The API returns `204 No Content`.
 
 ???+ info "Related information"
-    - [Quickstart: WCM REST API v3](../quickstart_wcm_rest_v3.md)
-    - [Using Web Content Manager REST API v3](index.md)
+    [Managing presentation templates](presentation_templates.md)
