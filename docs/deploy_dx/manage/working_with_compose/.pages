@@ -4,7 +4,7 @@ nav:
     - Managing global settings: manage_global_settings.md
     - Managing outbound connections (Ajax Proxy): manage_outbound_connections.md
     - Managing users and groups: cfg_parameters
-    - Managing Web Content Manager REST API v3: wcm_rest_v3
+    - Managing Web Content Manager REST API V3: wcm_rest_v3
     - Managing WebEngine SSL database connections: db_over_ssl.md
     - Monitoring the DX Compose deployment: monitor_metrics.md
     - Restarting the WebEngine server: restart_webengine_server.md

@@ -1,9 +1,9 @@
-# Quickstart: WCM REST API v3
+# Quickstart: WCM REST API V3
 
-This page provides a sample workflow for quickstart and onboarding. It uses the fictional Nex Haven site to demonstrate how IDs can flow between a few WCM REST API v3 calls. This is not a required or exhaustive workflow; adapt the steps and sample data to your environment. Optional examples show other resources you may use.
+This page provides a sample workflow for quickstart and onboarding. It uses the fictional Nex Haven site to demonstrate how IDs can flow between a few WCM REST API V3 calls. This is not a required or exhaustive workflow; adapt the steps and sample data to your environment. Optional examples show other resources you may use.
 
 !!!note
-    Before you begin, make sure that the API is enabled and that you can authenticate, as described in [Configuring WCM REST API v3](configure_wcm_rest_v3.md). Replace `your-dx-host` and `user:password` with your host and credentials. Replace each `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` placeholder with the ID returned by the earlier request or with an ID from your environment. The workflow requires an existing library and an authoring template in that library. Use unique names if you run the create requests more than once. The canonical list of operations, schemas, and examples is the OpenAPI specification at `https://your-dx-host/dx/api/wcm/v3/specs/openapi.json`, which you can also browse in the API Explorer.
+    Before you begin, make sure that the API is enabled and that you can authenticate, as described in [Configuring WCM REST API V3](configure_wcm_rest_v3.md). Replace `your-dx-host` and `user:password` with your host and credentials. Replace each `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` placeholder with the ID returned by the earlier request or with an ID from your environment. The workflow requires an existing library and an authoring template in that library. Use unique names if you run the create requests more than once. The canonical list of operations, schemas, and examples is the OpenAPI specification at `https://your-dx-host/dx/api/wcm/v3/specs/openapi.json`, which you can also browse in the API Explorer.
 
 ## Example: Nex Haven website content
 
@@ -220,7 +220,7 @@ curl -k -u user:password \
 For details, refer to [Projects](use_wcm_rest_v3/projects.md) and [Project templates](use_wcm_rest_v3/project_templates.md).
 
 ???+ info "Related information"
-    - [Using Web Content Manager REST API v3](use_wcm_rest_v3/index.md)
+    - [Using Web Content Manager REST API V3](use_wcm_rest_v3/index.md)
     - [Managing taxonomies](use_wcm_rest_v3/taxonomies.md)
     - [Managing categories](use_wcm_rest_v3/categories.md)
     - [Managing presentation templates](use_wcm_rest_v3/presentation_templates.md)
@@ -229,4 +229,4 @@ For details, refer to [Projects](use_wcm_rest_v3/projects.md) and [Project templ
     - [Managing project templates](use_wcm_rest_v3/project_templates.md)
     - [Managing projects](use_wcm_rest_v3/projects.md)
     - [Managing references](use_wcm_rest_v3/references.md)
-    - [Configuring WCM REST API v3](configure_wcm_rest_v3.md)
+    - [Configuring WCM REST API V3](configure_wcm_rest_v3.md)

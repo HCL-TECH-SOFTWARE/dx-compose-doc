@@ -1,10 +1,10 @@
-# Configuring WCM REST API v3
+# Configuring WCM REST API V3
 
-You can use Web Content Manager (WCM) REST v3 APIs to manage web content. The REST service for WCM v3 provides modern, standards-based access to content items, libraries, site areas, and other WCM resources. WCM REST v3 APIs are built on Java API for RESTful Web Services (JAX-RS) 2.1 and OpenAPI 3.0 standards, providing a cleaner and more efficient alternative to previous API versions.
+You can use Web Content Manager (WCM) REST V3 APIs to manage web content. The REST service for WCM V3 provides modern, standards-based access to content items, libraries, site areas, and other WCM resources. WCM REST V3 APIs are built on Java API for RESTful Web Services (JAX-RS) 2.1 and OpenAPI 3.0 standards, providing a cleaner and more efficient alternative to previous API versions.
 
 ## Authentication
 
-WCM API v3 supports two authentication methods:
+WCM API V3 supports two authentication methods:
 
 ### HTTP Basic authentication
 
@@ -56,7 +56,7 @@ For details on how to view complete list of endpoints, refer to [Testing an endp
 
 ## API Explorer
 
-The WCM API v3 includes a built-in Swagger UI-based API Explorer for interactive testing and documentation. Access the interactive API Explorer at `/dx/api/wcm/v3/explorer/` on the DX Compose host to test endpoints and inspect OpenAPI specifications directly in the browser. Use the interface to perform the following tasks:
+The WCM API V3 includes a built-in Swagger UI-based API Explorer for interactive testing and documentation. Access the interactive API Explorer at `/dx/api/wcm/v3/explorer/` on the DX Compose host to test endpoints and inspect OpenAPI specifications directly in the browser. Use the interface to perform the following tasks:
 
 The canonical OpenAPI document served by the same host is `/dx/api/wcm/v3/specs/openapi.json`. Use it for endpoint-specific parameter descriptions and request/response schemas.
 
@@ -86,7 +86,7 @@ For example, to show a list of libraries:
 
 ## Common query parameters
 
-All WCM API v3 list endpoints support standard query parameters:
+All WCM API V3 list endpoints support standard query parameters:
 
 | Parameter | Type | Description | Example |
 |-----------|------|-------------|---------|
@@ -165,11 +165,11 @@ curl -k -u user:password \
 
 ## Usage examples
 
-For practical examples of CRUD operations on each resource, refer to [Using WCM REST API v3](use_wcm_rest_v3/index.md).
+For practical examples of CRUD operations on each resource, refer to [Using WCM REST API V3](use_wcm_rest_v3/index.md).
 
 ## Virtual portal support
 
-WCM API v3 automatically detects Virtual Portal (VP) context from the request:
+WCM API V3 automatically detects Virtual Portal (VP) context from the request:
 
 - Hostname-based requests
 
@@ -194,7 +194,7 @@ WCM API v3 automatically detects Virtual Portal (VP) context from the request:
 
 ## Response format
 
-WCM API v3 responses use a consistent structure.
+WCM API V3 responses use a consistent structure.
 
 The following example shows a single-resource response, where `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` represents a UUID from your DX Compose environment:
 
@@ -253,10 +253,10 @@ The following example shows a collection response with two items from a 10-item 
 ## Next steps
 
 - Try the API Explorer.
-- Explore [WCM REST v3 usage examples](use_wcm_rest_v3/index.md).
+- Explore [WCM REST V3 usage examples](use_wcm_rest_v3/index.md).
 - [Troubleshoot request errors](troubleshooting.md).
 
 ???+ info "Related information"
-    - [REST service for WCM v2 APIs](../../../../manage_content/wcm_development/wcm_rest_v2.md)
+    - [REST service for WCM V2 APIs](../../../../manage_content/wcm_development/wcm_rest_v2.md)
     - [HCL Experience API](https://help.hcl-software.com/digital-experience/9.5/latest/extend_dx/apis/hcl_experience_api/){target="_blank"}
     - [REST API Explorers](https://help.hcl-software.com/digital-experience/9.5/latest/extend_dx/apis/hcl_experience_api/api_explorers/){target="_blank"}

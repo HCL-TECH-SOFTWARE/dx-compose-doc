@@ -1,6 +1,6 @@
 # Managing content templates
 
-Content templates (authoring templates) define the elements of content items. This guide shows how to list and create content templates, get the structure of new content, and apply a content template with the Web Content Manager (WCM) REST API v3.
+Content templates (authoring templates) define the elements of content items. This guide shows how to list and create content templates, get the structure of new content, and apply a content template with the Web Content Manager (WCM) REST API V3.
 
 ## Endpoints
 

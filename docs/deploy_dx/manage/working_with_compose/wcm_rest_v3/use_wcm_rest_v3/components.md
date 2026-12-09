@@ -1,6 +1,6 @@
 # Managing components
 
-Components are reusable building blocks that content can reference. This guide shows how to create, retrieve, list, update, and delete components with the Web Content Manager (WCM) REST API v3.
+Components are reusable building blocks that content can reference. This guide shows how to create, retrieve, list, update, and delete components with the Web Content Manager (WCM) REST API V3.
 
 ## Endpoints
 

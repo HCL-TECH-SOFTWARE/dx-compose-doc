@@ -1,6 +1,6 @@
 # Managing presentation templates
 
-A presentation template holds the markup that renders content. This guide shows how to create, retrieve, list, update, and delete presentation templates with the Web Content Manager (WCM) REST API v3.
+A presentation template holds the markup that renders content. This guide shows how to create, retrieve, list, update, and delete presentation templates with the Web Content Manager (WCM) REST API V3.
 
 ## Endpoints
 
