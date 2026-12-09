@@ -1,6 +1,6 @@
 # Managing WCM search
 
-Search finds content across all resources. This guide shows how to query by keyword and filter the results by library with the Web Content Manager (WCM) REST API v3.
+Search finds content across all resources. This guide shows how to query by keyword and filter the results by library with the Web Content Manager (WCM) REST API V3.
 
 ## Endpoints
 

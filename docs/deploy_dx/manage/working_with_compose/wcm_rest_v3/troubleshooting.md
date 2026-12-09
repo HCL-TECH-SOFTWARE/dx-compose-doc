@@ -1,6 +1,6 @@
-# Troubleshooting WCM REST API v3
+# Troubleshooting WCM REST API V3
 
-This section provides guidance on resolving common errors while using the Web Content Manager (WCM) REST API v3.
+This section provides guidance on resolving common errors while using the Web Content Manager (WCM) REST API V3.
 
 ## HTTP status codes
 
@@ -58,7 +58,7 @@ If the WebEngine pod is not running or the API is not deployed, the API Explorer
     kubectl logs -n dx dx-deployment-webengine-0 | grep "wcm.api.v3"
     ```
 
-2. Confirm that the startup logs show that WCM API v3 loaded successfully.
+2. Confirm that the startup logs show that WCM API V3 loaded successfully.
 
 ## 412 Precondition Failed (`ETAG` mismatch)
 
@@ -82,7 +82,7 @@ A `PATCH` request that omits the `If-Match` header returns a `428 Precondition R
 
 ## 503 Service Unavailable
 
-If the WCM API v3 feature toggle is explicitly disabled, the API returns a `503 Service Unavailable` error. To resolve the error:
+If the WCM API V3 feature toggle is explicitly disabled, the API returns a `503 Service Unavailable` error. To resolve the error:
 
 1. Check the current Helm configuration value:
 
@@ -99,6 +99,6 @@ If the WCM API v3 feature toggle is explicitly disabled, the API returns a `503 
     ```
 
 ???+ info "Related information"
-    - [REST service for Web Content Manager v3](index.md)
-    - [Configuring WCM REST API v3](configure_wcm_rest_v3.md)
-    - [Using WCM REST API v3](use_wcm_rest_v3/index.md)
+    - [REST service for Web Content Manager V3](index.md)
+    - [Configuring WCM REST API V3](configure_wcm_rest_v3.md)
+    - [Using WCM REST API V3](use_wcm_rest_v3/index.md)

@@ -1,6 +1,6 @@
 # Managing project templates
 
-A project template provides the default settings for new projects. This guide shows how to list, retrieve, create, and delete project templates with the Web Content Manager (WCM) REST API v3. For more information about creating a project from a project template, refer to [Creating a project](projects.md#creating-a-project).
+A project template provides the default settings for new projects. This guide shows how to list, retrieve, create, and delete project templates with the Web Content Manager (WCM) REST API V3. For more information about creating a project from a project template, refer to [Creating a project](projects.md#creating-a-project).
 
 ## Endpoints
 

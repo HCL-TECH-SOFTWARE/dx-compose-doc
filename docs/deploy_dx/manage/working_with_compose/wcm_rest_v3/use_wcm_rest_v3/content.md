@@ -1,6 +1,6 @@
 # Managing WCM content
 
-A content item stores the elements that an authoring template defines. This guide shows how to list, retrieve, and create content items with the Web Content Manager (WCM) REST API v3.
+A content item stores the elements that an authoring template defines. This guide shows how to list, retrieve, and create content items with the Web Content Manager (WCM) REST API V3.
 
 ## Endpoints
 
@@ -57,7 +57,7 @@ curl -k -u user:password \
 - `your-dx-host`: The DX Compose host name.
 - `<LIBRARY_ID>`: The ID of the library that the content item belongs to.
 - `<SITE_AREA_ID>`: The ID of the site area that contains the content item.
-- `workflowId`: The top-level property that specifies the workflow ID. Passing a nested `workflow` object returns a `400` error with the message `A workflow is required`. Retrieve `workflowId` from an existing content item using `GET /contents/{id}` or `GET /contents?includeMetadata=true`. A content item that you create with a workflow starts with `"status": "DRAFT"`, and the `workflowStageId` property is read-only. For more information, refer to [WCM REST API v3 limitations](../limitations.md).
+- `workflowId`: The top-level property that specifies the workflow ID. Passing a nested `workflow` object returns a `400` error with the message `A workflow is required`. Retrieve `workflowId` from an existing content item using `GET /contents/{id}` or `GET /contents?includeMetadata=true`. A content item that you create with a workflow starts with `"status": "DRAFT"`, and the `workflowStageId` property is read-only. For more information, refer to [WCM REST API V3 limitations](../limitations.md).
 
 ???+ info "Related information"
     - [Managing WCM libraries](libraries.md)

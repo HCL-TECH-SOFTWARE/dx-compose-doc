@@ -1,6 +1,6 @@
 # Managing references
 
-A reference links an item to another item or portal page. This guide shows how to list page references and item references with the Web Content Manager (WCM) REST API v3.
+A reference links an item to another item or portal page. This guide shows how to list page references and item references with the Web Content Manager (WCM) REST API V3.
 
 ## Endpoints
 

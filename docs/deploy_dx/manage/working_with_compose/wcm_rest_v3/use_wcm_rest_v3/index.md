@@ -1,14 +1,14 @@
-# Using WCM REST API v3
+# Using WCM REST API V3
 
-This guide provides practical examples for using the Web Content Manager (WCM) REST API v3 to manage WCM resources.
+This guide provides practical examples for using the Web Content Manager (WCM) REST API V3 to manage WCM resources.
 
 ## Prerequisites
 
-- Web Content Management (WCM) API v3 is enabled. WCM API v3 is enabled by default in Cumulative Fix (CF) 238 and later versions.
+- Web Content Management (WCM) API V3 is enabled. WCM API V3 is enabled by default in Cumulative Fix (CF) 238 and later versions.
 - Valid HCL DX credentials are available.
 - A basic understanding of REST APIs and HTTP methods is required.
 
-For authentication and endpoint details, refer to [Configuring WCM REST API v3](../configure_wcm_rest_v3.md).
+For authentication and endpoint details, refer to [Configuring WCM REST API V3](../configure_wcm_rest_v3.md).
 
 ## Overview
 
@@ -38,6 +38,6 @@ Learn how to create projects, add and remove project items, and run project work
 Learn how to use the page references and item references endpoints.
 
 ???+ info "Related information"
-    - [REST service for Web Content Manager v3](../index.md)
-    - [Enabling and disabling WCM REST API v3](../../../cfg_dx_compose/enable_wcm_api_v3.md)
-    - [Configuring WCM REST API v3](../configure_wcm_rest_v3.md)
+    - [REST service for Web Content Manager V3](../index.md)
+    - [Enabling and disabling WCM REST API V3](../../../cfg_dx_compose/enable_wcm_api_v3.md)
+    - [Configuring WCM REST API V3](../configure_wcm_rest_v3.md)
