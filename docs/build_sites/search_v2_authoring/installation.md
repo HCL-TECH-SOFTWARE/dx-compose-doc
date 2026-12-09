@@ -7,7 +7,7 @@ This section provides detailed instructions for manually installing and deployin
 
 ## Packaging, installing, and deploying design
 
-Search V2 Authoring is a search integration portlet configured to load static assets such as JavaScript, stylesheets, and HTML markup. It is located above the existing Authoring portlet on the same Authoring page. You can enable or disable it using ConfigEngine tasks for container-based deployments. The enable task deploys and configures the portlet, creates the HTTP outbound proxy policy to allow Digital Experience (DX) Compose to fetch the assets, then deploys the page.
+Search V2 Authoring is a search integration portlet configured to load static assets such as JavaScript, stylesheets, and HTML markup. It is located above the existing Authoring portlet on the same Authoring page. You can enable or disable it using Helm for container-based deployments. The enable task deploys and configures the portlet, creates the HTTP outbound proxy policy to allow Digital Experience (DX) Compose to fetch the assets, then deploys the page.
 
 For container-based Helm deployment, you can configure the `values.yaml` file to enable Search V2 Authoring by default.
 
@@ -23,21 +23,7 @@ The `enable-search-v2` config task is not automatically executed. You can enable
 !!! important
     Before manually enabling Search V2 Authoring, you need to enable Practitioner Studio. For more information on how to enable Practitioner Studio, refer to [Enabling Practitioner Studio](https://help.hcl-software.com/digital-experience/9.5/latest/build_sites/practitioner_studio/working_with_ps/enable_prac_studio/){target="_blank"}.
 
-For more information on how to do container-based Helm deployments, refer to [Deploying using Helm](https://help.hcl-software.com/digital-experience/9.5/latest/deployment/install/container/helm_deployment/overview/){target="_blank"}.
-
-For more information on how to run ConfigEngine tasks on container deployments, refer to [Running DX Core configuration tasks](https://help.hcl-software.com/digital-experience/9.5/latest/deployment/manage/container_configuration/run_core_config_engine/){target="_blank"}.
-
-### Enabling Search V2 Authoring using a ConfigEngine task
-
-To enable Search V2 Authoring manually, run the **enable-search-v2** config task. You do not need to stop or restart the Portal when running these tasks.
-
--   AIX: `./ConfigEngine.sh enable-search-v2 -DWasPassword=<WAS admin password> -DPortalAdminPwd=<Portal admin password> -Dsearch.input.redirect.version=2 -Dsearch.wcm.version=2 -Dsearch.middleware.ui.uri=http://{search.middleware.ui.uri}/dx/ui/search`
--   Linux: `./ConfigEngine.sh enable-search-v2 -DWasPassword=<WAS admin password> -DPortalAdminPwd=<Portal admin password> -Dsearch.input.redirect.version=2 -Dsearch.wcm.version=2 -Dsearch.middleware.ui.uri=http://{search.middleware.ui.uri}/dx/ui/search`
--   Windows: `ConfigEngine.bat enable-search-v2 -DWasPassword=<WAS admin password> -DPortalAdminPwd=<Portal admin password> -Dsearch.input.redirect.version=2 -Dsearch.wcm.version=2 -Dsearch.middleware.ui.uri=http://{search.middleware.ui.uri}/dx/ui/search`
-    
-!!! important
-    The `{search.middleware.ui.uri}` placeholder needs to be replaced with the exact search middleware service name in your deployment. For example:`http://dx-search-search-middleware-query:3000`.
-        
+For more information on how to do container-based Helm deployments, refer to [Deploying using Helm](https://help.hcl-software.com/digital-experience/9.5/latest/deployment/install/container/helm_deployment/overview/){target="_blank"}.      
 
 ### Enabling Search V2 Authoring through Helm deployment
 
@@ -56,17 +42,6 @@ configuration:
         # Determines which search is used in wcm authoring
         wcmVersion: "v2"
 ```
-
-### Disabling Search V2 Authoring using a Config Engine task
-
-To disable Search V2 Authoring manually, run the **disable-search-v2** config task.
-
--   AIX: `./ConfigEngine.sh disable-search-v2 -DWasPassword=<WAS admin password> -DPortalAdminPwd=<Portal admin password>`
--   Linux: `./ConfigEngine.sh disable-search-v2 -DWasPassword=<WAS admin password> -DPortalAdminPwd=<Portal admin password>`
--   Windows: `ConfigEngine.bat disable-search-v2 -DWasPassword=<WAS admin password> -DPortalAdminPwd=<Portal admin password>`
-
-
-After disabling Search V2 Authoring using the **disable-search-v2** config task, the pre-existing Authoring page is retained, only the Search V2 Authoring header and markup are removed from the same page. To re-enable Search V2 Authoring, execute the **enable-search-v2** config task again.
 
 ### Disabling Search V2 Authoring through Helm deployment
 
