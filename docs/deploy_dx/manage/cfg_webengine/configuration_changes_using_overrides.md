@@ -436,7 +436,7 @@ Before enabling automatic provisioning in production:
 
 These are customer-managed Kubernetes RBAC and admission controls, not Liberty XML overrides. The chart does not install namespace isolation or admission policies. If the controls cannot be enforced, use an externally provisioned Secret through `configuration.webEngine.ltpa.customLtpaSecret` and disable `autoProvision`; this avoids the bootstrap identity, but the external Secret must still be protected from unauthorized reads and mounts.
 
-Validate the controls in a non-production namespace using an identity representative of an untrusted user. Confirm that attempts to use the bootstrap ServiceAccount, mount the LTPA Secret, request its token or access its pods are denied, while the authorized provisioning Job succeeds. Also exercise a failed provisioning attempt and verify that cleanup removes the RoleBinding. RBAC checks alone do not validate admission policy.
+Validate the controls in a non-production namespace using an identity representative of an untrusted user. Confirm that attempts to use the bootstrap ServiceAccount, mount the LTPA Secret, request its token or access its pods are denied, while the authorized provisioning Job succeeds. Exercise a failed provisioning attempt and verify that a retry cleans up before rerunning; if no retry is planned, verify that an operator can revoke the RoleBinding using the LTPA cleanup instructions. RBAC checks alone do not validate admission policy.
 
 ### Out-of-the-box configuration
 

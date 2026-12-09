@@ -6,7 +6,7 @@ This topic provides information on how to install HCL Digital Experience (DX) Co
 
 The following are install commands that are used to deploy DX Compose 9.5 Helm Charts.
 
-Before enabling WebEngine, review the [LTPA provisioning options](preparation/optional_tasks/optional_configure_ltpa_key.md). Helm automatically provisions a deployment-specific pair by default on first install and first migration from image-baked keys. If you choose customer-managed keys or intentional sharing, create that Secret or source before installing or upgrading.
+Before enabling WebEngine, review the [LTPA provisioning options](preparation/optional_tasks/optional_configure_ltpa_key.md). Helm automatically provisions a deployment-specific pair by default on first install and first migration from image-baked keys. If you use a custom LTPA Secret, create it in the release namespace before installing or upgrading. To consume LTPA keys from shared configuration, follow the instructions in the LTPA guide.
 
 !!!important
     Modification to any files (chart.yaml, templates, crds) in hcl-dx-deployment-vX.X.X\_XXXXXXXX-XXXX.tar.gz, except custom-values.yaml or values.yaml, is not supported.

@@ -1,20 +1,32 @@
 # Configuring LTPA
 
-Lightweight Third Party Authentication (LTPA) enables Single Sign-On (SSO) for WebEngine. For Kubernetes, use automatic provisioning or provide an existing Secret. Share a key pair only among applications in the same SSO trust domain; keep independent deployments separate.
+Lightweight Third Party Authentication (LTPA) enables Single Sign-On (SSO) for WebEngine. For Kubernetes, use automatic provisioning, provide a custom LTPA Secret, or consume LTPA keys from a shared configuration. Share key material only among applications in the same SSO trust domain; keep independent deployments separate.
 
 ## Automatic provisioning
 
-Automatic provisioning is enabled by default for Helm installations that can run hooks and access the Kubernetes API. When no custom Secret is configured, the first install creates one deployment-specific key/password pair in a namespaced Secret. Every WebEngine replica uses the same pair. Image-baked keys are never reused. The first migration from image-baked keys invalidates existing LTPA sessions, so users must log in again. Restarts, upgrades, and scaling reuse the pair; automatic rotation is not provided. A configured `customLtpaSecret` takes precedence and bypasses managed provisioning. Do not roll back to an image that trusts the old image-baked keys.
+Automatic provisioning is enabled by default for Helm installations that can run hooks and access the Kubernetes API. When no custom Secret or shared configuration is configured, the first install creates one deployment-specific key/password pair in a namespaced Secret. Every WebEngine replica uses the same pair. Image-baked keys are never reused. The first migration from image-baked keys invalidates existing LTPA sessions, so users must log in again. Restarts, upgrades, and scaling reuse the pair; automatic rotation is not provided. A configured `customLtpaSecret` or shared LTPA source takes precedence and bypasses managed provisioning. Do not roll back to an image that trusts the old image-baked keys.
 
-Managed provisioning requires Helm hooks and lookups. If these are unavailable, set `configuration.webEngine.ltpa.autoProvision: false` and configure an existing Secret. Do not disable automatic provisioning without configuring another source.
+Managed provisioning requires Helm hooks and lookups. If these are unavailable, set `configuration.webEngine.ltpa.autoProvision: false` and configure a custom LTPA Secret or shared configuration. Do not disable automatic provisioning without configuring another source.
 
 The bootstrap Job uses temporary, narrowly scoped Kubernetes permissions. Restrict who can create workloads, select ServiceAccounts, or mount Secrets; see the [Kubernetes LTPA hardening controls](../../../../manage/cfg_webengine/configuration_changes_using_overrides.md#kubernetes-controls-for-automatic-ltpa-provisioning). Successful hooks remove temporary resources, and a retry cleans up resources left by a failed Job.
+
+### Temporary permissions and failure cleanup
+
+If provisioning fails and no retry is planned, revoke the temporary RoleBinding, then remove the Role and ServiceAccount:
+
+```bash
+kubectl delete rolebinding <release>-ltpa-bootstrap -n <namespace>
+kubectl delete role <release>-ltpa-bootstrap -n <namespace>
+kubectl delete serviceaccount <release>-ltpa-bootstrap -n <namespace>
+```
+
+Do not delete the retained LTPA Secret or its state ConfigMap during cleanup.
 
 Back up the generated `<release>-webengine-ltpa` Secret and its companion `<secret>-state` ConfigMap; they are retained after uninstall. If credentials or state are lost or inconsistent, provisioning fails closed rather than replacing the pair. Restore the original pair as an external Secret and reference it with `customLtpaSecret`; do not delete the state ConfigMap to force regeneration. Protect Secret access, backups, and encryption at rest. The key and password stored together are not separate security boundaries.
 
 ## Use an external Secret
 
-For customer-supplied credentials, create a Kubernetes Secret in the WebEngine release namespace before installing or upgrading. It must contain nonempty `ltpa.keys` and `password` entries. Reference it in Helm values:
+For a custom LTPA Secret, create a Kubernetes Secret in the WebEngine release namespace before installing or upgrading. It must contain nonempty `ltpa.keys` and `password` entries. Reference it in Helm values:
 
 ```yaml
 configuration:
