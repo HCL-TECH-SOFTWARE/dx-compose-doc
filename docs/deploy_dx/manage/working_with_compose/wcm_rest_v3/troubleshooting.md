@@ -39,11 +39,12 @@ A request for a library with an ID that does not exist returns a `404 Not Found`
 
 ```json
 {
-  "type": "https://api.hcl.com/problems/not-found",
-  "title": "Library not found",
+  "type": "urn:hcl:wcm:api:v3:problem:not-found",
+  "title": "Not Found",
   "status": 404,
-  "detail": "Library with id '<LIBRARY_ID>' not found",
-  "instance": "/dx/api/wcm/v3/libraries/<LIBRARY_ID>"
+  "detail": "Library with ID '<LIBRARY_ID>' not found",
+  "timestamp": "<TIMESTAMP>",
+  "traceId": "<TRACE_ID>"
 }
 ```
 
@@ -66,11 +67,12 @@ A `PATCH` request whose `If-Match` header holds an `ETag` value that no longer m
 
 ```json
 {
-  "type": "https://api.hcl.com/problems/precondition-failed",
+  "type": "urn:hcl:wcm:api:v3:problem:precondition-failed",
   "title": "Precondition Failed",
   "status": 412,
-  "detail": "The resource has been modified since the ETag was generated",
-  "instance": "<LIBRARY_ID>"
+  "detail": "ETag mismatch. Resource has been modified.",
+  "instance": "/dx/api/wcm/v3/libraries/<LIBRARY_ID>",
+  "timestamp": "<TIMESTAMP>"
 }
 ```
 
