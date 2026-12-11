@@ -46,6 +46,8 @@ curl -k -u user:password \
 
 The API returns the component summary (`id`, `name`, `type`, `title`, `status`, `libraryId`, `libraryName`, `path`, and `lastModified`).
 
+To include the type-specific properties in the response, add `?fields=data` to the request. The response then contains only the `data` object.
+
 ## Creating components
 
 The API supports the following component types. Set `type` to one of these values and put the type-specific properties in the `data` object:
@@ -63,12 +65,14 @@ The `data` properties depend on the component type:
 |------|-------------------|
 | `ShortText` | `text` (at most 250 characters) |
 | `RichText` | `text` |
-| `Image` | `fileName`, `alternateText`, `imageWidth`, `imageHeight`, `imageBorder`, `htmlTagName`, `resourceBinary` (Base64, write-only), `resourceUri` (read-only) |
+| `Image` | `fileName`, `alternateText`, `imageWidth`, `imageHeight`, `imageBorder`, `htmlTagName`, `resourceBinary` (Base64, write-only), `resourceUri` (read-only), `renditionList` |
 | `Stylesheet` | `mediaType`, `styleSheetType`, `title`, `fileName`, `content` |
-| `Navigator` | `startType`, `selectedStartArea`, `includeStart`, `ancestorLevel`, `descendantLevel`, `precedingSiblingsLevel`, `postSiblingsLevel`, `showSite`, `showContent`, `expandCurrent`, `expandToCurrent`, `queryStringOverride`, `queryString`, `resultsPerPage`, `startPage`, `maxPages`, `readAheadPages`, and layout properties |
-| `Menu` | `sortKeyOne`, `sortKeyTwo`, `sortKeyThree`, `ascendingOrder`, `ascendingOrder1stKey`, `ascendingOrder2ndKey`, `ascendingOrder3rdKey`, `siteAreas`, `templates`, `categories`, `keywords`, `excludeCurrentContent`, `includeCategoryAncestors`, `includeCategoryDescendants`, `includeAllCategories`, `resultsPerPage`, `startPage`, `maxPages`, `readAheadPages`, and layout properties |
+| `Navigator` | `startType`, `selectedStartArea`, `includeStart`, `ancestorLevel`, `descendantLevel`, `precedingSiblingsLevel`, `postSiblingsLevel`, `showSite`, `showContent`, `expandCurrent`, `expandToCurrent`, `queryStringOverride`, `queryString`, `resultsPerPage`, `startPage`, `maxPages`, `readAheadPages`, and the layout properties |
+| `Menu` | `sortKeyOne`, `sortKeyTwo`, `sortKeyThree`, `ascendingOrder`, `ascendingOrder1stKey`, `ascendingOrder2ndKey`, `ascendingOrder3rdKey`, `siteAreas`, `templates`, `categories`, `keywords`, `excludeCurrentContent`, `includeCategoryAncestors`, `includeCategoryDescendants`, `includeAllCategories`, `resultsPerPage`, `startPage`, `maxPages`, `readAheadPages`, and the layout properties |
 
-<!-- are these values explained further in other pages? what are layout properties?is the list of data properties correct or are we missing something? -->
+The layout properties are `headerLayout`, `footerLayout`, `resultsLayout`, `noResultsLayout`, and `separatorLayout`. They hold the markup that `Navigator` and `Menu` components render around and between their results. For example, a `Menu` can use `headerLayout` and `footerLayout` to open and close a table, and `resultsLayout` to render one row for each result. `noResultsLayout` renders when there are no results.
+
+The `renditionList` property contains an `imageRendition` array of the renditions of the image. It is an empty array when the image has no renditions.
 
 ### Short text component
 
