@@ -46,7 +46,7 @@ curl -k -u user:password \
 
 The API returns the component summary (`id`, `name`, `type`, `title`, `status`, `libraryId`, `libraryName`, `path`, and `lastModified`).
 
-To include the type-specific properties in the response, add `?fields=data` to the request. The response then contains only the `data` object.
+To include the type-specific properties in the response, add `?fields=data` to the request. The response contains only the `data` object.
 
 ## Creating components
 
