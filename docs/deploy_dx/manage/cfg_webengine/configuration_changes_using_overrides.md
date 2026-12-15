@@ -5,7 +5,7 @@ title: Configuration changes using overrides
 
 This guide provides detailed steps for updating the `server.xml` properties and for configuring the Digital Experience (DX) Compose server using `configuration.webEngine.configOverrideFiles`.
 
-The snippets are merged into the Open Liberty `server.xml` file. After making changes to the respective `values.yaml` file, apply them by using the `helm upgrade` command. Open Liberty picks up and applies changes at runtime; this does not require a restart.
+The snippets merge into the Open Liberty `server.xml` file. After you change the respective `values.yaml` file, run the `helm upgrade` command to apply the changes. Open Liberty applies the changes at runtime, so you do not need to restart the server.
 
 ## Configuring users or user groups
 
@@ -24,9 +24,9 @@ configOverrideFiles:
     </server>
 ```
 
-When extending the default administrator group, use its fixed configuration ID, `default-admin-group`, regardless of the group name. To override the default administrator user or member, reuse `default-admin-user` or `default-admin-member`, respectively. Open Liberty does not substitute variables in `id` attributes.
+To extend the default administrator group, use its fixed configuration ID, `default-admin-group`, regardless of the group name. To override the default administrator user, reuse `default-admin-user`. To override the default administrator member, reuse `default-admin-member`. Open Liberty does not substitute variables in `id` attributes.
 
-The name of the customization in the example (`user-overrides.xml`) can be any string. However, it is recommended that you use a name that describes the change it applies.
+You can use any name for the customization in the example (`user-overrides.xml`). Use a name that describes the change that the customization applies.
 
 To update the default administrator username and password, refer to the steps in [Updating the default admin password](../cfg_webengine/update_wpsadmin_password.md).
 
@@ -422,21 +422,59 @@ Use the following LDAP configuration samples based on your server type:
 
 ### Kubernetes controls for automatic LTPA provisioning
 
-Automatic [LTPA provisioning](../../install/kubernetes_deployment/preparation/optional_tasks/optional_configure_ltpa_key.md) uses a temporary bootstrap Job with `get` and `update` permissions on the release's named LTPA Secret and state ConfigMap. WebEngine application pods receive no additional Kubernetes API permissions. These limited permissions do not, by themselves, prevent another workload from using the bootstrap identity.
+Automatic Lightweight Third Party Authentication (LTPA) provisioning uses a temporary bootstrap Job with limited permissions:
+
+- The Job has `get` and `update` permissions on the named LTPA Secret and state ConfigMap of the release.
+- WebEngine application pods receive no additional Kubernetes API permissions.
+
+These permissions do not, by themselves, prevent another workload from using the bootstrap identity. For more information, refer to [Configuring LTPA](../../install/kubernetes_deployment/preparation/optional_tasks/optional_configure_ltpa_key.md).
 
 !!!warning
-    A user who can create a pod using the bootstrap ServiceAccount can obtain its permissions. During pending initialization, that identity could publish a different valid key pair; after publication, it could read the managed credentials. Setting `automountServiceAccountToken: false` does not prevent a pod from explicitly projecting a ServiceAccount token. Published immutable keys prevent updates, not reads.
+    A user who can create a pod that uses the bootstrap ServiceAccount can obtain its permissions. This access creates the following risks:
 
-Before enabling automatic provisioning in production:
+    - Before publication, the identity could publish a different valid key pair.
+    - After publication, the identity could read the managed credentials.
 
-- Restrict workload creation and modification in the release namespace to trusted deployment operators and automation. Include controllers such as Jobs, Deployments and StatefulSets, not only direct Pod creation.
-- If other users need workload access, enforce admission policy that prevents them from selecting `<release>-ltpa-bootstrap` as a ServiceAccount or mounting the managed LTPA Secret. Do not authorize use solely by a pod name or label that the user can copy. Also restrict access to bootstrap pods through `exec`, ephemeral containers and ServiceAccount token requests.
-- Restrict Secret reads and changes to the bootstrap Role/RoleBinding to trusted identities. Protect Secret encryption at rest and backups; keys and their password are stored together.
-- On provisioning failure, promptly revoke the bootstrap RoleBinding if a retry is not running. Earlier successful RBAC hooks can remain after a Job failure; automatic cleanup of those permissions on failure is not guaranteed. Follow the [LTPA cleanup instructions](../../install/kubernetes_deployment/preparation/optional_tasks/optional_configure_ltpa_key.md#temporary-permissions-and-failure-cleanup) without deleting the retained Secret or state record.
+    Setting `automountServiceAccountToken: false` does not prevent a pod from explicitly projecting a ServiceAccount token. Published immutable keys prevent updates but not reads.
 
-These are customer-managed Kubernetes RBAC and admission controls, not Liberty XML overrides. The chart does not install namespace isolation or admission policies. If the controls cannot be enforced, use an externally provisioned Secret through `configuration.webEngine.ltpa.customLtpaSecret` and disable `autoProvision`; this avoids the bootstrap identity, but the external Secret must still be protected from unauthorized reads and mounts.
+#### Applying security controls for automatic provisioning
 
-Validate the controls in a non-production namespace using an identity representative of an untrusted user. Confirm that attempts to use the bootstrap ServiceAccount, mount the LTPA Secret, request its token or access its pods are denied, while the authorized provisioning Job succeeds. Exercise a failed provisioning attempt and verify that a retry cleans up before rerunning; if no retry is planned, verify that an operator can revoke the RoleBinding using the LTPA cleanup instructions. RBAC checks alone do not validate admission policy.
+Before you enable automatic provisioning in production, apply the following controls:
+
+- Limit workload creation and modification in the release namespace to trusted deployment operators and automation. Include controllers such as Jobs, Deployments, and StatefulSets, not only direct Pod creation.
+- If other users need workload access, enforce an admission policy that:
+    - Prevents them from selecting `<release>-ltpa-bootstrap` as a ServiceAccount or mounting the managed LTPA Secret.
+    - Does not base authorization solely on a pod name or label that users can copy.
+    - Restricts access to the bootstrap pods through `exec`, ephemeral containers, and ServiceAccount token requests.
+- Restrict Secret reads and any changes to the bootstrap `Role` or `RoleBinding` to trusted identities. Protect Secret encryption at rest and backups, because Helm stores the keys and their password together.
+- If provisioning fails and no retry is running, promptly revoke the bootstrap RoleBinding. The chart does not guarantee automatic cleanup of these permissions. For the steps, refer to [Managing temporary permissions and failures cleanup](../../install/kubernetes_deployment/preparation/optional_tasks/optional_configure_ltpa_key.md#managing-temporary-permissions-and-failures-cleanup).
+
+You manage these Kubernetes role-based access control (RBAC) and admission controls yourself. They are not Liberty XML overrides, and the chart does not install namespace isolation or admission policies.
+
+#### Using an external Secret
+
+If you cannot enforce the controls, use an externally provisioned Secret instead:
+
+1. Set `configuration.webEngine.ltpa.customLtpaSecret` to the name of the Secret.
+2. Set `configuration.webEngine.ltpa.autoProvision` to `false`.
+
+This approach avoids the bootstrap identity, but you must still protect the external Secret from unauthorized reads and mounts. To create the Secret, refer to [Using a custom Secret](../../install/kubernetes_deployment/preparation/optional_tasks/optional_configure_ltpa_key.md#using-a-custom-secret).
+
+#### Validating the controls
+
+To validate the controls, perform the following steps in a non-production namespace:
+
+1. Use an identity that represents an untrusted user.
+2. Confirm that Kubernetes denies each of the following attempts:
+    - Using the bootstrap `ServiceAccount`.
+    - Mounting the LTPA Secret.
+    - Requesting a token for the bootstrap `ServiceAccount`.
+    - Accessing the bootstrap pods.
+3. Confirm that the authorized provisioning `Job` succeeds.
+4. Trigger a failed provisioning attempt. Verify that a retry cleans up before it reruns or, if you do not plan a retry, that an operator can revoke the `RoleBinding` by using the cleanup instructions.
+
+!!!note
+    RBAC checks alone do not validate the admission policy.
 
 ### Out-of-the-box configuration
 

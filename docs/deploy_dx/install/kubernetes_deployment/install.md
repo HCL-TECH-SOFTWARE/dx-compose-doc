@@ -1,29 +1,29 @@
 # Installing DX Compose
 
-This topic provides information on how to install HCL Digital Experience (DX) Compose.
+This topic describes how to install HCL Digital Experience (DX) Compose.
 
 ## Install commands
 
-The following are install commands that are used to deploy DX Compose 9.5 Helm Charts.
+Use the following commands to deploy the HCL DX Compose 9.5 Helm charts.
 
-Before enabling WebEngine, review the [LTPA provisioning options](preparation/optional_tasks/optional_configure_ltpa_key.md). Helm automatically provisions a deployment-specific pair by default on first install and first migration from image-baked keys. If you use a custom LTPA Secret, create it in the release namespace before installing or upgrading. To consume LTPA keys from shared configuration, follow the instructions in the LTPA guide.
+Before you enable WebEngine, review the [Lightweight Third Party Authentication (LTPA) provisioning options](preparation/optional_tasks/optional_configure_ltpa_key.md). By default, Helm provisions a deployment-specific LTPA key pair during the first installation and the first migration from image-baked keys. If you use a custom LTPA Secret, create the Secret in the release namespace before you install or upgrade.
 
 !!!important
-    Modification to any files (chart.yaml, templates, crds) in hcl-dx-deployment-vX.X.X\_XXXXXXXX-XXXX.tar.gz, except custom-values.yaml or values.yaml, is not supported.
+    Modification to any files (`chart.yaml`, templates, `crds`) in `hcl-dx-deployment-vX.X.X\_XXXXXXXX-XXXX.tar.gz`, except `custom-values.yaml` or `values.yaml`, is not supported.
 
-To run the installation of your prepared configurations using Helm, use the following command:
+To install your prepared configuration by using Helm, run the following command:
 
 ```
 # Helm install command
 helm install -n my-namespace -f path/to/your/custom-values.yaml your-release-name path/to/hcl-dx-deployment-vX.X.X_XXXXXXXX-XXXX.tar.gz
 ```
 
--   The `my-namespace` is the namespace where your HCL Digital Experience Compose 9.5 deployment is installed to.
--   The `-f path/to/your/custom-values.yaml` must point to the custom-values.yaml you have created, which contains all deployment configuration.
--   `your-release-name` is the Helm release name and prefixes all resources created in that installation, such as Pods, Services, and others.
--   path/to/hcl-dx-deployment-vX.X.X_XXXXXXXX-XXXX.tar.gz is the HCL Digital Experience Compose 9.5 Helm Chart that you have extracted as described earlier in the planning and preparation steps.
+- `my-namespace`: The namespace where your HCL DX Compose 9.5 deployment is installed.
+- `path/to/your/custom-values.yaml`: The path to the `custom-values.yaml` file that you created, which contains all deployment configuration.
+- `your-release-name`: The Helm release name. Helm uses the name as the prefix for all resources that the installation creates, such as Pods and Services.
+- `path/to/hcl-dx-deployment-vX.X.X_XXXXXXXX-XXXX.tar.gz`: The HCL DX Compose 9.5 Helm chart that you extracted during the planning and preparation steps.
 
-After a successful deployment, Helm responds with the following message:
+After a successful deployment, Helm returns the following message:
 
 ```
     NAME: dx
@@ -38,36 +38,49 @@ After a successful deployment, Helm responds with the following message:
 
 During the configuration process, you might need the following URLs to access different administration user interfaces.
 
-Use the following default URL to access HCL Digital Experience Compose (WebEngine and WCM):
+Use the following default URL to access HCL DX Compose (WebEngine and WCM):
 
--   **HCL Digital Experience Compose (WebEngine and WCM)**
+- **HCL DX Compose (WebEngine and WCM)**
 
-    https://yourserver/wps/portal
+    `https://yourserver/wps/portal`
 
--   **HCL Digital Experience Compose (WebEngine Administration Center)**
+- **HCL DX Compose (WebEngine Administration Center)**
 
-    https://yourserver/adminCenter
+    `https://yourserver/adminCenter`
+
+- `yourserver`: The host name or IP address of the HCL DX server.
 
 ## (Optional) Automated host extraction
 
-As described in the [Configuring networking](../kubernetes_deployment/preparation/mandatory_tasks/prepare_configure_networking.md) topic, there are instances wherein you do not know the resulting external IP or FQDN for your deployment and the host value is empty. In that case, run a Helm upgrade command, and it automatically polls HAProxy and extracts the IP or FQDN values. The Helm Chart logic then populates all application configurations with the correct settings.
+As described in the [Configuring networking](../kubernetes_deployment/preparation/mandatory_tasks/prepare_configure_networking.md) topic, you might not know the external IP address or fully qualified domain name (FQDN) of your deployment, and the host value is empty. In that case, run the Helm upgrade command. Helm automatically polls HAProxy and extracts the IP address or FQDN values. The Helm Chart logic then populates all application configurations with the correct settings.
 
-An example is provided below. You may use the following Helm upgrade command to trigger the automated host extraction:
+To trigger the automated host extraction, run the following Helm upgrade command as shown in the example:
 
 ```
 # Helm upgrade command
 helm upgrade -n my-namespace -f path/to/your/custom-values.yaml your-release-name path/to/hcl-dx-deployment-vX.X.X_XXXXXXXX-XXXX.tar.gz
 ```
 
+- `my-namespace`: The namespace where your HCL DX Compose 9.5 deployment is installed.
+- `path/to/your/custom-values.yaml`: The path to the custom-values.yaml file that you created, which contains all deployment configuration.
+- `your-release-name`: The Helm release name that you used in the Helm install command.
+- `path/to/hcl-dx-deployment-vX.X.X_XXXXXXXX-XXXX.tar.gz`: The HCL DX Compose 9.5 Helm chart that you extracted during the planning and preparation steps.
+
 ## Installing with the sample values file
 
-For WebEngine-related configurations, use the sample values file provided inside the Helm chart. The sample values file is located in the unpacked chart directory under `values-samples/webEngine/webEngine-sample.yaml`. This file disables Core and enables the WebEngine container, and serves as a starting point for a custom WebEngine configuration.
+For WebEngine-related configurations, use the sample values file provided inside the Helm chart. The file is in the unpacked chart directory under `values-samples/webEngine/webEngine-sample.yaml`. This file disables HCL DX pods, enables the WebEngine container, and provides a starting point for a custom WebEngine configuration.
 
-To install the Helm chart with the sample values file, add it as an additional argument to the `helm install` command. For example:
+To install the Helm chart with the sample values file, add the file as an additional argument to the `helm install` command. For example:
 
 ```sh
 helm install -n <NAMESPACE> <RELEASE-NAME> path/to/the/dx-chart -f <your-existing-custom-values-file> -f webEngine-sample.yaml
 ```
+
+- `<NAMESPACE>`: The namespace where your HCL DX Compose deployment is installed.
+- `<RELEASE-NAME>`: The Helm release name.
+- `path/to/the/dx-chart`: The path to the HCL DX Compose Helm chart.
+- `<your-existing-custom-values-file>`: The path to your existing custom values file.
+- `webEngine-sample.yaml`: The WebEngine sample values file.
 
 ## HCLSoftware U learning materials
 
