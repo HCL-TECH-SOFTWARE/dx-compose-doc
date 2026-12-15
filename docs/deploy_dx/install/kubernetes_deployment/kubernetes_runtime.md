@@ -37,9 +37,9 @@ Review your chosen Kubernetes platform and ensure that it supports the following
 
 |CF Level|Kubernetes versions|
 |--------|-------------------|
+|CF240| Kubernetes 1.37<br/>Kubernetes 1.36<br/>Kubernetes 1.35<br/>Kubernetes 1.34<br/>|
 |CF239| Kubernetes 1.36<br/>Kubernetes 1.35<br/>Kubernetes 1.34<br/>Kubernetes 1.33<br/>|
 |CF238| Kubernetes 1.36<br/>Kubernetes 1.35<br/>Kubernetes 1.34<br/>Kubernetes 1.33<br/>|
-|CF237| Kubernetes 1.36<br/>Kubernetes 1.35<br/>Kubernetes 1.34<br/>Kubernetes 1.33<br/>|
 
 
 ## OpenLiberty, JRE, and UBI versions
@@ -48,6 +48,7 @@ This table provides information about the OpenLiberty, Java Runtime Environment 
 
 |CF Level|OpenLiberty|JRE|UBI|
 |--------|-----------|---|---|
+|CF240|26.0.0.11|21.0.13.1 (build 21.0.13+x-LTS)|9.9-1795198179|
 |CF239|26.0.0.9|21.0.12.1 (build 21.0.12+x-LTS)|9.8-1792742033|
 |CF238|26.0.0.8|21.0.12.0 (build 21.0.12+x-LTS)|9.8-1788166357|
 |CF237|26.0.0.3|21.0.9.0 (build 21.0.9+10-LTS)|9.8-1780378819|

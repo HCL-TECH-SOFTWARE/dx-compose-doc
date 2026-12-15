@@ -13,6 +13,57 @@ In future continuous delivery updates, entitled customers can obtain the HCL DX 
 
 Video: [How to upload HCL DX 9.5 container images to a private repository](https://youtu.be/XJONRdpgCuo)
 
+## HCL DX 9.5 Compose CF240
+
+If you are deploying the HCL DX 9.5 Compose CF240 release, the following software packages are available in your MHS portal HCL DX Compose v9.5 entitlements:
+
+- HCL DX Compose v9.5
+- HCL DXClient
+- HCL Leap 9.3.x for use with DX Compose
+- HCL Volt Foundry 9.5.x for use with DX Compose
+
+### hcl-compose-kubernetes-CF240.zip
+
+```shell
+HCL DX Compose notices CF240.txt
+hcl-dx-content-composer-image-v1.53.0_20261212-1413.tar.gz
+hcl-dx-dam-plugin-google-vision-image-v1.0.0_20261212-1416.tar.gz
+hcl-dx-dam-plugin-kaltura-image-v1.0.0_20261212-1414.tar.gz
+hcl-dx-deployment-v2.51.0_20261214-1247.tgz
+hcl-dx-digital-asset-manager-image-v1.52.0_20261212-1419.tar.gz
+hcl-dx-file-processor-image-v2.0.0_20261212-1409.tar.gz
+hcl-dx-haproxy-image-v1.36.0_20261212-1409.tar.gz
+hcl-dx-image-processor-image-v1.53.0_20261212-1410.tar.gz
+hcl-dx-iq-integration-image-v1.0.4_20261212-1413.tar.gz
+hcl-dx-iq-v1.0.4_20261214-1247.tgz
+hcl-dx-license-manager-image-v95_CF240_20261212-1412.tar.gz
+hcl-dx-logging-sidecar-image-v1.0.0_20261212-1412.tar.gz
+hcl-dx-mcp-service-image-v1.0.4_20261212-1411.tar.gz
+hcl-dx-openldap-image-v2.6.8_20261212-1419.tar.gz
+hcl-dx-opensearch-image-v2.0.0_20261212-1406.tar.gz
+hcl-dx-people-service-image-v1.0.0_20261212-1357.tar.gz
+hcl-dx-persistence-connection-pool-image-v1.50.0_20261212-1410.tar.gz
+hcl-dx-persistence-metrics-exporter-image-v1.48.0_20261212-1411.tar.gz
+hcl-dx-persistence-node-image-v1.40_20261212-1411.tar.gz
+hcl-dx-prereqs-checker-image-v1.0.0_20261212-1406.tar.gz
+hcl-dx-ringapi-image-v1.53.0_20261212-1400.tar.gz
+hcl-dx-runtime-controller-image-v95_CF240_20261212-1408.tar.gz
+hcl-dx-search-middleware-image-v2.0.0_20261212-1407.tar.gz
+hcl-dx-search-v2.38.0_20261214-1247.tgz
+hcl-dx-webengine-image-CF240_20261212-1616.tar.gz
+```
+
+### HCL DX Compose UBI levels
+
+This section presents the latest Red Hat Universal Base Image (UBI) level for HCL DX Compose images.
+
+|Image scope|UBI level|
+|-----------|---------|
+|All component images|9.9-1795198179|
+
+
+<!--
+
 ## HCL DX 9.5 Compose CF239
 
 If you are deploying the HCL DX 9.5 Compose CF239 release, the following software packages are available in your MHS portal HCL DX Compose v9.5 entitlements:
@@ -60,8 +111,6 @@ This section presents the latest Red Hat Universal Base Image (UBI) level for HC
 |Image scope|UBI level|
 |-----------|---------|
 |All component images|9.8-1792742033|
-
-<!--
 
 ## HCL DX 9.5 Compose CF238
 
