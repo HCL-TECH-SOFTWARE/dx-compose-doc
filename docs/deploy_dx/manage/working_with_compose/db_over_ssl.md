@@ -78,6 +78,9 @@ Refer to the following steps to enable SSL connections on the DB2 driver.
           ....
     ```
 
+    !!!note
+        Configure `DbType` and `DbUrl` for each of the six domains: `release`, `community`, `customization`, `jcr`, `feedback`, and `likeminds`.
+
 2. Perform a [helm upgrade](./helm_upgrade_values.md) to apply the changes.
 
     Once the `sslConnection=true` attribute is set in the `DbUrl`, the datasource elements in the `server.xml` file will be updated with the `sslTrustStoreLocation`, `sslTrustStorePassword`, and `sslTrustStoreType` attributes of the trusted certificate. For example:
@@ -185,6 +188,9 @@ Refer to the following steps to enable SSL connections on the Oracle driver.
           community.DbUrl: jdbc:oracle:thin:@tcps://<db-identifier>.<unique-identifier>.<region>.rds.amazonaws.com:2484/<service-name>
           ....
     ```
+
+    !!!note
+        Configure `DbType` and `DbUrl` for each of the six domains: `release`, `community`, `customization`, `jcr`, `feedback`, and `likeminds`.
 
     The `@tcps` parameter specifies the use of the [TLS protocol](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.Oracle.Options.SSL.html#Appendix.Oracle.Options.SSL.TLS){target="_blank"} for secure database connections.
 
