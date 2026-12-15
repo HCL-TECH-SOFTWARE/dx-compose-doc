@@ -5,7 +5,7 @@ nav:
     - enable_iq.md
     - enable_people_service.md
     - enable_content_ai.md
-    - Enabling and disabling the WCM REST API v3 service: enable_wcm_api_v3.md
+    - Enabling and disabling the WCM REST API V3 service: enable_wcm_api_v3.md
     - enable_search.md
     - Integrating Digital Data Connector in DX Compose: integrate_ddc/index.md
     - wab_integration.md
