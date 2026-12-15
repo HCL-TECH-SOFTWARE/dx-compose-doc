@@ -6,3 +6,4 @@ nav:
   - install.md
   - helm_uninstall.md
   - update_helm_deployment.md
+  - gitops_dx_deployment.md

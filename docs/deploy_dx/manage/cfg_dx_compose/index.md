@@ -10,8 +10,8 @@ Learn how to enable and disable Digital Asset Management.
 Learn how to enable and disable IQ, the AI-powered intelligent assistant.
 - **[Enabling and disabling People Service](enable_people_service.md)**  
 Learn how to enable and disable People Service.
-- **[Enabling and disabling the WCM REST API v3 service](enable_wcm_api_v3.md)**  
-Learn how to enable and disable the WCM REST API v3 service.
+- **[Enabling and disabling the WCM REST API V3 service](enable_wcm_api_v3.md)**  
+Learn how to enable and disable the WCM REST API V3 service.
 - **[Enabling and disabling WCM Content AI Analysis](enable_content_ai.md)**  
 Learn how to enable and disable artificial intelligence (AI) analysis for Web Content Manager (WCM) content.
 - **[Enabling Search V2](enable_search.md)**  

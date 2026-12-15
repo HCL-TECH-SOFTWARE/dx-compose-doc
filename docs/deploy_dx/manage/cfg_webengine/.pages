@@ -8,6 +8,7 @@ nav:
     - Configuring the administrator user and group: configure_default_admin_user.md
     - Database Management: external_db_database_transfer.md
     - Enabling HADR support for DB2: webengine_db2_hadr.md
+    - Enabling HADR support for Oracle: webengine_oracle_hadr.md
     - Updating DX properties using Helm values: update_properties_with_helm.md
     - Appending entries to WebEngine `.properties` files using Helm values: update_properties_additions_with_helm.md
     - Updating the default administrator password: update_wpsadmin_password.md
