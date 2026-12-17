@@ -1,6 +1,6 @@
 # Managing WCM libraries
 
-A library organizes web content. This guide shows how to list, retrieve, create, update, and delete libraries with the Web Content Manager (WCM) REST API V3.
+Libraries organize web content. This guide shows how to list, retrieve, create, update, and delete libraries with the Web Content Manager (WCM) REST API V3.
 
 ## Endpoints
 

@@ -1,6 +1,6 @@
 # Managing categories
 
-A category is created under a taxonomy or under another category. This guide shows how to create, retrieve, list, update, and delete categories with the Web Content Manager (WCM) REST API V3.
+Categories are created under a taxonomy or under another category. This guide shows how to create, retrieve, list, update, and delete categories with the Web Content Manager (WCM) REST API V3.
 
 ## Endpoints
 

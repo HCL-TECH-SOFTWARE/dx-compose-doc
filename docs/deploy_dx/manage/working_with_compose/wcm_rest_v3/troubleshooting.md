@@ -1,6 +1,6 @@
 # Troubleshooting WCM REST API V3
 
-This section provides guidance on resolving common errors while using the Web Content Manager (WCM) REST API V3.
+Use the following information to resolve common errors that the Web Content Manager (WCM) REST API V3 returns.
 
 ## HTTP status codes
 

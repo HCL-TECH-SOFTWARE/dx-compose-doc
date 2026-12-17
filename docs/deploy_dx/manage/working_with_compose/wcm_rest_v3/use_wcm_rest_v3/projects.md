@@ -1,6 +1,6 @@
 # Managing projects
 
-A project bundles draft content items so that approvers can review and publish them together. This guide shows how to create a project, add items, and run workflow actions with the Web Content Manager (WCM) REST API V3.
+Projects bundle draft content items so that approvers can review and publish them together. This guide shows how to create a project, add items, and run workflow actions with the Web Content Manager (WCM) REST API V3.
 
 ## Endpoints
 
