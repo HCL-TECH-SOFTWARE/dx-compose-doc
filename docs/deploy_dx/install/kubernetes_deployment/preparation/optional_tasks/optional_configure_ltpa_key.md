@@ -12,19 +12,21 @@ Lightweight Third Party Authentication (LTPA) enables Single Sign-On (SSO) for W
 
 ## Provisioning LTPA automatically
 
-Automatic provisioning is the default method. When you do not configure a custom Secret or a shared configuration, Helm:
+Automatic provisioning is the default method when you do not configure a custom Secret or a shared configuration.
 
-- Generates one key and password pair during the first install and stores it in a namespace Secret shared across all WebEngine replicas.
-- Reuses the existing pair during restarts, upgrades, and scaling. Helm does not rotate keys automatically.
-- Does not reuse built-in keys. When you migrate from those keys, existing LTPA sessions end and users must sign in again.
+- Helm generates one key and password pair during the first install and stores it in a namespace Secret shared across all WebEngine replicas.
+- Helm reuses the existing pair during restarts, upgrades, and scaling, and does not rotate keys automatically.
+- Helm does not reuse built-in keys. When you migrate from those keys, existing LTPA sessions end and users must sign in again.
 
 !!! important
     Do not roll back to an image that trusts the old built-in keys.
 
 ### Prerequisites
 
-- Can run hooks and access the Kubernetes API of a live cluster.
-- `lookup` functions are enabled, with `global.disableHelmLookupFunctions` set to `false` (default). GitOps controllers that render charts offline by using `helm template` cannot use lookups. For more information, refer to [Deploying DX Compose using GitOps](../../gitops_dx_deployment.md).
+Automatic provisioning requires a Helm deployment that meets the following conditions.
+
+- Helm can run hooks and access the Kubernetes API of a live cluster.
+- Helm `lookup` functions are enabled, with `global.disableHelmLookupFunctions` set to `false` (default). GitOps controllers that render charts offline by using `helm template` cannot use lookups. For more information, refer to [Deploying DX Compose using GitOps](../../gitops_dx_deployment.md).
 
 If you do not meet these requirements, set `configuration.webEngine.ltpa.autoProvision` to `false`, and configure a [custom Secret](#using-a-custom-secret) or a shared configuration. Always configure another LTPA source before you turn off automatic provisioning.
 
@@ -65,7 +67,7 @@ To validate the controls in a non-production namespace:
 
 The bootstrap job uses temporary, narrowly scoped permissions. After a successful run, Helm removes the temporary bootstrap resources. After a failed run, Helm cleans up the leftover job resources when it retries. If no retry runs, the chart does not guarantee cleanup.
 
-If provisioning fails and you do not plan to retry, revoke the temporary `RoleBinding`, and remove the `Role` and `ServiceAccount`:
+If provisioning fails and you do not plan to retry, revoke `RoleBinding`, `Role`, and `ServiceAccount`:
 
 ```bash
 kubectl delete rolebinding <release>-ltpa-bootstrap -n <namespace>
@@ -89,9 +91,11 @@ The Secret must contain non-empty `ltpa.keys` and `password` entries. WebEngine 
 
 ### Prerequisites
 
-- Access to the WebEngine release namespace with `kubectl` and create the Secret in this namespace before you install or upgrade.
-- Use `openssl` to generate the password.
-- A compatible Liberty installation or a running WebEngine pod, to generate the key file.
+Create the custom Secret in the WebEngine release namespace before you install or upgrade. Before you start, complete the following tasks.
+
+- Obtain `kubectl` access to the WebEngine release namespace and create the Secret in this namespace before you install or upgrade.
+- Install `openssl` to generate the password.
+- Prepare a compatible Liberty installation or a running WebEngine pod to create the key file.
 
 To create and reference a custom Secret:
 
@@ -168,6 +172,8 @@ Keep the `ltpa.keys` and `password` files in protected storage. Do not print the
 ## Upgrading and rotating keys
 
 ### Prerequisites
+
+Before you upgrade or rotate the LTPA keys:
 
 - Back up the current LTPA credentials.
 - Identify every SSO participant that uses the current keys.
