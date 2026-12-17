@@ -6,7 +6,7 @@ This topic describes how to install HCL Digital Experience (DX) Compose.
 
 Use the following commands to deploy the HCL DX Compose 9.5 Helm charts.
 
-Before you enable WebEngine, review the [Lightweight Third Party Authentication (LTPA) provisioning options](preparation/optional_tasks/optional_configure_ltpa_key.md). By default, Helm provisions a deployment-specific LTPA key pair during the first installation and the first migration from image-baked keys. If you use a custom LTPA Secret, create the Secret in the release namespace before you install or upgrade.
+Before you enable WebEngine, review the [Lightweight Third Party Authentication (LTPA) provisioning options](preparation/optional_tasks/optional_configure_ltpa_key.md). By default, Helm provisions a deployment-specific LTPA key pair during the first installation and the first migration from built-in keys. If you use a custom LTPA Secret, create the Secret in the release namespace before you install or upgrade.
 
 !!!important
     Modification to any files (`chart.yaml`, templates, `crds`) in `hcl-dx-deployment-vX.X.X\_XXXXXXXX-XXXX.tar.gz`, except `custom-values.yaml` or `values.yaml`, is not supported.
@@ -54,7 +54,7 @@ Use the following default URL to access HCL DX Compose (WebEngine and WCM):
 
 As described in the [Configuring networking](../kubernetes_deployment/preparation/mandatory_tasks/prepare_configure_networking.md) topic, you might not know the external IP address or fully qualified domain name (FQDN) of your deployment, and the host value is empty. In that case, run the Helm upgrade command. Helm automatically polls HAProxy and extracts the IP address or FQDN values. The Helm Chart logic then populates all application configurations with the correct settings.
 
-To trigger the automated host extraction, run the following Helm upgrade command as shown in the example:
+To trigger the automated host extraction, run the following Helm upgrade command:
 
 ```
 # Helm upgrade command
@@ -68,7 +68,7 @@ helm upgrade -n my-namespace -f path/to/your/custom-values.yaml your-release-nam
 
 ## Installing with the sample values file
 
-For WebEngine-related configurations, use the sample values file provided inside the Helm chart. The file is in the unpacked chart directory under `values-samples/webEngine/webEngine-sample.yaml`. This file disables HCL DX pods, enables the WebEngine container, and provides a starting point for a custom WebEngine configuration.
+For WebEngine-related configurations, use the sample values file provided inside the Helm chart. The file is in the unpacked chart directory under `values-samples/webEngine/webEngine-sample.yaml`. This file disables Core, enables the WebEngine container, and provides a starting point for a custom WebEngine configuration.
 
 To install the Helm chart with the sample values file, add the file as an additional argument to the `helm install` command. For example:
 

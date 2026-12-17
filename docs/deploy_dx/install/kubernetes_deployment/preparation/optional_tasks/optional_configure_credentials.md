@@ -1,10 +1,10 @@
 # Configure Credentials
 
-HCL Digital Experience Compose 9.5 uses several credentials in its deployment to manage access between applications and from outside the container deployment.
+HCL Digital Experience (DX) Compose 9.5 uses several credentials in its deployment to manage access between applications and from outside the container deployment.
 
 ## Randomized passwords
 
-During initial deployment, HCL DX Compose 9.5 randomizes most generated passwords and saves them in Secrets. By default, Helm automatically generates and stores a WebEngine Lightweight Third Party Authentication (LTPA) key file and its matching password together in a Secret. If you have your own LTPA key file and password, store both in the WebEngine LTPA Secret. For more information, refer to [Configuring LTPA](./optional_configure_ltpa_key.md).
+During initial deployment, HCL DX Compose 9.5 randomizes most generated passwords and saves them in Secrets. By default, Helm automatically generates and stores a WebEngine Lightweight Third Party Authentication (LTPA) key file and its matching password together in a Secret. If you have your own LTPA key file and password, store them in the WebEngine LTPA Secret. For more information, refer to [Configuring LTPA](./optional_configure_ltpa_key.md).
 
 To get the credentials for WebEngine administrative access, run the following commands:
 
