@@ -1,6 +1,6 @@
 # Managing site areas
 
-A site area organizes content items. This guide shows how to list and create site areas with the Web Content Manager (WCM) REST API V3.
+Site areas organize content items. This guide shows how to list and create site areas with the Web Content Manager (WCM) REST API V3.
 
 ## Endpoints
 

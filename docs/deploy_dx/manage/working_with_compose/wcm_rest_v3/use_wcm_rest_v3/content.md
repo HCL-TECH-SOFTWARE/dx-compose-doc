@@ -1,6 +1,6 @@
 # Managing WCM content
 
-A content item stores the elements that an authoring template defines. This guide shows how to list, retrieve, and create content items with the Web Content Manager (WCM) REST API V3.
+Content items store the elements that an authoring template defines. This guide shows how to list, retrieve, and create content items with the Web Content Manager (WCM) REST API V3.
 
 ## Endpoints
 

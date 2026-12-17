@@ -1,6 +1,6 @@
 # Managing taxonomies
 
-A taxonomy is the top level of a category hierarchy. This guide shows how to create, retrieve, list, update, and delete taxonomies with the Web Content Manager (WCM) REST API V3.
+Taxonomies are the top level of a category hierarchy. This guide shows how to create, retrieve, list, update, and delete taxonomies with the Web Content Manager (WCM) REST API V3.
 
 ## Endpoints
 
