@@ -28,7 +28,7 @@ To deploy HCL DX Compose 9.5 using Docker Compose, perform the following steps:
 	!!!note
 		- Do not copy the generated files into the image or commit to source control.
 		- Retain the LTPA directory when recreating containers. To rotate the LTPA material, generate the files in a new directory, update the bind mount to point to the new directory, and recreate WebEngine and any other single sign-on (SSO) participants.
-		- If the LTPA material is missing or incomplete, WebEngine fails during startup. WebEngine does not fall back to credentials embedded in the image.
+		- If the LTPA material is missing or incomplete, WebEngine fails during startup. WebEngine does not fall back to the built-in keys.
 
 ## HCLSoftware U learning materials
 

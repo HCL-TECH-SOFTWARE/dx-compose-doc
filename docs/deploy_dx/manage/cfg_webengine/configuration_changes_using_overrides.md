@@ -425,7 +425,7 @@ Use the following LDAP configuration samples based on your server type:
 
 ### Out-of-the-box configuration
 
-Several out of the box security hardenings have been applied based on [Security hardening for production](https://openliberty.io/docs/latest/security-hardening.html)(https://openliberty.io/docs/latest/reference/config/ldapRegistry.html){target="_blank"}:
+Several out of the box security hardenings have been applied based on [Security hardening for production](https://openliberty.io/docs/latest/security-hardening.html){target="_blank"}:
 
 ```yaml
 configOverrideFiles:
