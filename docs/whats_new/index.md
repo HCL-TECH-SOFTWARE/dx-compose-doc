@@ -2,6 +2,7 @@
 
 Find out the latest features, enhancements, and fixes included in the most recent Cumulative Fix (CF) of HCL Digital Experience (DX) Compose.
 
+- **[What's new in CF240](cf240.md)**
 - **[What's new in CF239](cf239.md)**
 - **[What's new in CF238](cf238.md)**
 - **[What's new in CF237](cf237.md)**

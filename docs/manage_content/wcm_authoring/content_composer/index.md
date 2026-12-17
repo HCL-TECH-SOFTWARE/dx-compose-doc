@@ -2,6 +2,12 @@
 
 The HCL Content Composer delivers simplified processes for creating and managing HCL Digital Experience (DX) Compose site content.
 
+<div style="position: relative; padding-bottom: calc(56.885% + 41px); height: 0px; width: 100%;"><iframe src="https://demo.arcade.software/60SRqLkhzqHk8RwP2oWD?embed&embed_mobile=tab&embed_desktop=inline&show_copy_link=true" title="Use HCL DX Digital Assets as a Business User" frameborder="0" loading="lazy" webkitallowfullscreen mozallowfullscreen allowfullscreen allow="clipboard-write; autoplay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" ></iframe></div>
+
+## Overview
+
+The following sections cover how to install, configure, and use HCL Content Composer, and the limitations that currently exist.
+
 - **[Install HCL Content Composer components](../content_composer/installation/index.md)**  
 This section provides a high-level overview of the architecture and the steps to install, enable and update the HCL Content Composer.
 - **[Configure HCL Content Composer](../content_composer/configuration/index.md)**  

@@ -1,29 +1,32 @@
 # Configure Credentials
 
-HCL Digital Experience Compose 9.5 uses several credentials in its deployment to manage access between applications and from outside the container deployment.
+HCL Digital Experience (DX) Compose 9.5 uses several credentials in its deployment to manage access between applications and from outside the container deployment.
 
 ## Randomized passwords
 
-Upon initial deployment, passwords in HCL Digital Experience Compose 9.5 are randomized and stored in secrets. Retrieve the randomized credentials using the following commands:
+During initial deployment, HCL DX Compose 9.5 randomizes most generated passwords and saves them in Secrets. By default, Helm automatically generates and stores a WebEngine Lightweight Third Party Authentication (LTPA) key file and its matching password together in a Secret. If you have your own LTPA key file and password, store them in the WebEngine LTPA Secret. For more information, refer to [Configuring LTPA](./optional_configure_ltpa_key.md).
 
-To get the credentials for HCL Digital Experience WebEngine administrative access, use:
+To get the credentials for WebEngine administrative access, run the following commands:
+
 ```bash
 kubectl get secret <release-name>-web-engine-wps --namespace <namespace> -o=jsonpath="{.data.username}" | base64 --decode && echo
 kubectl get secret <release-name>-web-engine-wps --namespace <namespace> -o=jsonpath="{.data.password}" | base64 --decode && echo
 ```
 
+- `<release-name>`: The name of your Helm release.
+- `<namespace>`: The namespace where your HCL DX Compose deployment is installed.
 
 ## Adjusting default credentials
 
-You can adjust the default credentials that HCL Digital Experience Compose 9.5 is using by adding the following syntax to your custom-values.yaml file and changing the values you need:
+You can adjust the default credentials that HCL DX Compose 9.5 uses by adding the following syntax to your `custom-values.yaml` file and changing the values you need:
 
 ```yaml
 # Security related configuration, e.g. default credentials
 security:
   # Security configuration for WebEngine
   webEngine:
-    # Credentials used for HCL Digital Experience WebEngine administrative access.
-    # The credentials defined in these values define the HCL Digital Experience WebEngine administrative user. The user gets created if necessary and/or the password is set to the current value.
+    # Credentials used for HCL DX WebEngine administrative access.
+    # The credentials defined in these values define the HCL DX WebEngine administrative user. The user gets created if necessary and/or the password is set to the current value.
     # Admin user for WebEngine, can not be adjusted currently.
     webEngineUser: "wpsadmin"
     webEnginePassword: ""
@@ -47,7 +50,7 @@ If an LDAP is configured as the user registry, you must manually set the securit
 Before upgrading, ensure that the current credentials are [set properly](#updating-credentials) in the Helm values.
 
 ## WebEngine security credentials
-The security credentials defined in the `security` section of the Helm values are necessary to pass the user credentials to the HCL Digital Experience Compose startup scripts. The behavior slightly differs depending on the user registry that is configured for HCL Digital Experience Compose. See [Registry Types](#registry-types).
+The security credentials defined in the `security` section of the Helm values are necessary to pass the user credentials to the HCL DX Compose startup scripts. The behavior slightly differs depending on the user registry that is configured for HCL DX Compose. For more information, refer to [Registry Types](#registry-types).
 
 ## Registry Types
 
@@ -57,7 +60,7 @@ If [LDAP is configured](./optional_configure_apps.md#supported-ldap-configuratio
 Please refer to the [Updating the default administrator password](../../../../manage/cfg_webengine/update_wpsadmin_password.md) topic for additional information on how to manually change credentials.
 
 ### File-based user registry
-If no LDAP is configured in the Helm values, HCL Digital Experience Compose is configured with a default file-based user repository. In this case, the security credentials for WebEngine that are specified in the `custom-values.yaml` are applied to the file-based registry. This means that any changes to the values are automatically reflected in the administrator user accounts for WebEngine and DX Compose.
+If no LDAP is configured in the Helm values, HCL DX Compose is configured with a default file-based user repository. In this case, the security credentials for WebEngine that are specified in the `custom-values.yaml` are applied to the file-based registry. This means that any changes to the values are automatically reflected in the administrator user accounts for WebEngine and DX Compose.
 
 | Value | Effect |
 | --- | --- |
@@ -66,7 +69,7 @@ If no LDAP is configured in the Helm values, HCL Digital Experience Compose is c
 
 ## Configuring Credentials from Secrets
 
-You can also configure the credentials that HCL Digital Experience Compose 9.5 is using by creating a secret that contains the credentials and referencing them by adding the secret name to your `custom-values.yaml` file and doing a `helm upgrade` to apply it in the deployments:
+You can also configure the credentials that HCL DX Compose 9.5 is using by creating a secret that contains the credentials and referencing them by adding the secret name to your `custom-values.yaml` file and doing a `helm upgrade` to apply it in the deployments:
 
 ```yaml
 # Referencing the secret to configure credential, e.g. webEngine credentials
@@ -82,13 +85,9 @@ security:
 ```
 
 !!! important
-    Only one method of configuring credentials can be applied at once. Either configure it by using secrets or using the credentials in the Helm `custom-values.yaml`, unused credential values should be explicitly set to **empty/null**.
-
-!!! important
-    A Helm upgrade is required in order for the new credentials values to reflect inside the containers.
-
-!!! Note
-    The mechanism described above for file-based user registries applies in the same way when custom secrets are used.
+    - Only one method of configuring credentials can be applied at once. Either configure it by using secrets or using the credentials in the Helm `custom-values.yaml`, unused credential values should be explicitly set to **empty/null**.
+    - A Helm upgrade is required in order for the new credentials values to reflect inside the containers.
+    - The mechanism described above for file-based user registries applies in the same way when custom secrets are used.
 
 ### Guidelines for Configuring Credentials from Secrets
 
@@ -138,7 +137,7 @@ Once the secret is created inside the cluster, you can now reference them in the
 
 #### 3. Check the Required Attributes in Secrets
 
-There are multiple credentials used in HCL Digital Experience Compose 9.5. Each application has different required attributes for credentials. If you want to use a secret to configure credentials for a specific application, check the data attributes of the secret that you are using. This is for the Helm chart to map and have those values passed or cascaded accordingly to each application. 
+There are multiple credentials used in HCL DX Compose 9.5. Each application has different required attributes for credentials. If you want to use a secret to configure credentials for a specific application, check the data attributes of the secret that you are using. This is for the Helm chart to map and have those values passed or cascaded accordingly to each application. 
 
 `Persistence DAM User Credential secret` has a username limitation. The username can begin with lowercase letters or an underscore and can contain only lowercase letters, numbers, underscore, or a dollar sign. The maximum length is 63 characters.
 
@@ -151,7 +150,7 @@ Here's a list of the required credential attributes for each application:
 |-----------------------------------------------|--------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------|-------------------|
 | WebEngine Credential secret | `security.webEngine.customWebEngineSecret` | `username`  <br> `password` | WebEngine |
 | WebEngine LDAP Credential secret | `configuration.webEngine.ldap.customLdapSecret` | `bindUser` <br> `bindPassword` | WebEngine |
-| [WebEngine LTPA Credential secret](./optional_configure_ltpa_key.md) | `configuration.webEngine.ltpa.customLtpaSecret` | `ltpa.version` <br> `ltpa.realm` <br> `ltpa.desKey` <br> `ltpa.privateKey` <br> `ltpa.publicKey` <br> `ltpa.password` | WebEngine |
+| [WebEngine LTPA Credential secret](./optional_configure_ltpa_key.md) | `configuration.webEngine.ltpa.customLtpaSecret` | `ltpa.keys` <br> `password` | WebEngine |
 | WebEngine Content AI Secret | `security.webEngine.customWebEngineContentAISecret` | `apiKey` | WebEngine |
 | DAM Plugin Google Vision Credential secret | `security.damPluginGoogleVision.customDamGoogleVisionSecret` | `authenticationKey` <br> `apiKey` | DAM Google Vision |
 | DAM Plugin Kaltura Credential secret | `security.damPluginKaltura.customDamKalturaSecret` | `authenticationKey` <br> `secretKey` | DAM Kaltura |

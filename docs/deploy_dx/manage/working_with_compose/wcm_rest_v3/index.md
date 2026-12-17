@@ -1,6 +1,6 @@
-# REST service for Web Content Manager v3
+# REST service for Web Content Manager V3
 
-The HCL Digital Experience (DX) Web Content Manager (WCM) API v3 provides REST access to WCM content, libraries, site areas, categories, taxonomies, and presentation templates. Built on Java API for RESTful Web Services (JAX-RS) 2.1 and Java Platform, Enterprise Edition (Java EE) 8 standards, it offers simplified JSON payloads and standard HTTP operations.
+The HCL Digital Experience (DX) Web Content Manager (WCM) API V3 provides REST access to WCM content, libraries, site areas, categories, taxonomies, presentation templates, components, content templates, project templates, projects, and references. Built on Java API for RESTful Web Services (JAX-RS) 2.1 and Java Platform, Enterprise Edition (Java EE) 8 standards, it offers simplified JSON payloads and standard HTTP operations.
 
 <div style="position: relative; padding-bottom: calc(56.885% + 41px); height: 0px; width: 100%;"><iframe src="https://demo.arcade.software/j90iWMzIAniKgYgMXAyY?embed&embed_mobile=tab&embed_desktop=inline&show_copy_link=true" title="Discover HCL DX WCM V3 APIs" frameborder="0" loading="lazy" webkitallowfullscreen mozallowfullscreen allowfullscreen allow="clipboard-write; autoplay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" ></iframe></div>
 
@@ -12,6 +12,22 @@ The HCL Digital Experience (DX) Web Content Manager (WCM) API v3 provides REST a
 - Optimize HTTP operations using ETags, JSON Merge Patch (RFC 7396), and sparse fieldsets.
 - Test endpoints interactively using the API Explorer.
 
+## Comparing WCM REST API versions
+
+The following table compares WCM REST V3 with [WCM REST V1](https://help.hcl-software.com/digital-experience/9.5/latest/manage_content/wcm_development/wcm_rest/){target="_blank"} and [WCM REST V2](../../../../manage_content/wcm_development/wcm_rest_v2.md) APIs.
+
+| Capability | WCM REST V1 | WCM REST V2 | WCM REST V3 |
+|------------|-------------|-------------|-------------|
+| Payload format | XML (Atom) or JSON | JSON only | Simplified JSON without nested Atom format complexity |
+| API description | Help center documentation only (no OpenAPI specification), as described in [How to use REST with Web Content Manager items](https://help.hcl-software.com/digital-experience/8.5/wcm/wcm_rest_crud_overview.html){target="_blank"} | OpenAPI specification and an API Explorer | OpenAPI 3.0 specification at `/dx/api/wcm/v3/specs/openapi.json` and an interactive API Explorer with request and response examples |
+| Base path | `/wps/mycontenthandler/wcmrest` | `/wps/mycontenthandler/wcmrest-v2` | `/dx/api/wcm/v3` |
+| Standards | Atom Publication Protocol | OpenAPI | JAX-RS 2.1, Java EE 8, and OpenAPI 3.0 |
+| Safe concurrent updates | Not supported | Not supported | ETags with `If-Match`, so the API rejects updates to changed resources with `412 Precondition Failed` |
+| Partial updates | Not supported (`PUT` only) | Not supported (`PUT` only) | JSON Merge Patch (RFC 7396) on supported resources |
+| Paging | `page` and `pagesize` parameters, with a total count | `offset` and `limit` (`page` and `pageSize` are also supported in some endpoints), with a total count and a `next` link | `offset` and `limit`, or `page` and `pageSize`, with a `pagination` object and `self`, `first`, and `last` links |
+| Field selection | Not supported | Not supported | Sparse fieldsets with `fields` |
+| Error responses | XML `errors` with a message code | JSON `errors` with a message code | Structured JSON with `type`, `title`, `status`, `detail`, and `instance` |
+
 ## Prerequisites
 
 - HCL DX Compose Cumulative Fix (CF) 238 or a later version is installed in the target environment.
@@ -21,12 +37,18 @@ The HCL Digital Experience (DX) Web Content Manager (WCM) API v3 provides REST a
 
 ## Documentation
 
-- **[Enabling and disabling Web Content Manager REST API v3](../../cfg_dx_compose/enable_wcm_api_v3.md)**  
-Learn how to enable and disable the WCM REST API v3.
-- **[Configuring Web Content Manager REST API v3](configure_wcm_rest_v3.md)**  
-Learn how to enable, configure, and start using the WCM REST v3 APIs, including authentication methods and basic usage examples.
-- **[Using Web Content Manager REST API v3](use_wcm_rest_v3.md)**  
-Learn how to interact with WCM resources, execute queries, and apply best practices when using WCM REST API v3 endpoints.
+- **[Quickstart: WCM REST API V3](quickstart_wcm_rest_v3.md)**  
+Try one simple call for each WCM REST API V3 resource area, with links to the detailed topics.
+- **[Enabling and disabling WCM REST API V3](../../cfg_dx_compose/enable_wcm_api_v3.md)**  
+Learn how to enable and disable the WCM REST API V3.
+- **[Configuring WCM REST API V3](configure_wcm_rest_v3.md)**  
+Learn how to enable, configure, and start using the WCM REST V3 APIs, including authentication methods and basic usage examples.
+- **[Using WCM REST API V3](use_wcm_rest_v3/index.md)**  
+Learn how to interact with WCM resources, execute queries, and apply best practices when using WCM REST API V3 endpoints.
+- **[Troubleshooting WCM REST API V3](troubleshooting.md)**  
+Learn about the error format, common HTTP status codes, and how to resolve `404` and `412` errors.
+- **[WCM REST API V3 limitations](limitations.md)**  
+Learn about the known limitations of WCM REST API V3.
 
 ## HCLSoftware U learning materials
 
@@ -36,6 +58,6 @@ Learn how to interact with WCM resources, execute queries, and apply best practi
 For an introduction to the WCM V3 API, go to the [What’s New in DX CF238 interactive lesson](https://hclsoftwareu.hcl-software.com/component/axs/?view=sso_config&id=4&forward=https%3A%2F%2Fhclsoftwareu.hcl-software.com%2Fcourses%2Flesson%2F%3Fid%3D4727){target="_blank"}.
 
 ???+ info "Related information"
-    - [REST service for Web Content Manager v2](../../../../manage_content/wcm_development/wcm_rest_v2.md){target="_blank"}
-    - [REST service for Web Content Manager v1](https://help.hcl-software.com/digital-experience/9.5/latest/manage_content/wcm_development/wcm_rest/){target="_blank"}
+    - [REST service for WCM V2 APIs](../../../../manage_content/wcm_development/wcm_rest_v2.md)
+    - [REST service for Web Content Manager V1](https://help.hcl-software.com/digital-experience/9.5/latest/manage_content/wcm_development/wcm_rest/){target="_blank"}
     - [HCL Experience API](https://help.hcl-software.com/digital-experience/9.5/latest/extend_dx/apis/hcl_experience_api/){target="_blank"}

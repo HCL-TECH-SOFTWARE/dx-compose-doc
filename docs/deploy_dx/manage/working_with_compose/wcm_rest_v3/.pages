@@ -1,5 +1,8 @@
 nav:
     - index.md
-    - Enabling and disabling Web Content Manager REST API v3: deploy_dx/manage/cfg_dx_compose/enable_wcm_api_v3/
+    - quickstart_wcm_rest_v3.md
+    - Enabling and disabling WCM REST API V3: deploy_dx/manage/cfg_dx_compose/enable_wcm_api_v3/
     - configure_wcm_rest_v3.md
-    - use_wcm_rest_v3.md
+    - Using WCM REST API V3: use_wcm_rest_v3
+    - troubleshooting.md
+    - limitations.md

@@ -2,6 +2,35 @@
 
 This page summarizes Helm values updates across DX releases. Each table below details changes introduced in a specific release, including added properties, removed properties, and properties with changed defaults. Use this as a reference when upgrading to ensure compatibility and to guide configuration updates.
 
+### CF240
+
+**Added Keys:**
+
+| Key | Default Value |
+|-----|---------------|
+| networking.haproxy.sslDefaultBindCurves | "" | <!-- Commit: 36516a04, Author: Manish Kumar, Date: 2026-12-04 -->
+| configuration.core.customConfigMaps | {} | <!-- Commit: 540d3ac0, Author: Ronald Angelo Reyes, Date: 2026-10-28 -->
+| configuration.core.customSecrets | {} | <!-- Commit: 540d3ac0, Author: Ronald Angelo Reyes, Date: 2026-10-28 -->
+| configuration.webEngine.customConfigMaps | {} | <!-- Commit: 540d3ac0, Author: Ronald Angelo Reyes, Date: 2026-10-28 -->
+| configuration.webEngine.ltpa.autoProvision | true | <!-- Commit: 0449b4e6, Author: Neelkanth Patel, Date: 2026-12-03 -->
+| global.disableHelmLookupFunctions | false | <!-- Commit: 076afbfb, Author: Salvador Pio Alonday, Date: 2026-10-26 -->
+
+**Removed Keys:**
+
+| Key |
+|-----|
+| configuration.webEngine.customDbTypePropertiesSecret | 
+| configuration.webEngine.dbTypeProperties.derby.DbDriver | 
+| configuration.webEngine.dbTypeProperties.derby.DbLibrary | 
+| configuration.webEngine.dbTypeProperties.derby.JdbcProviderName | 
+| configuration.webEngine.dbTypeProperties.db2.DbDriver | 
+| configuration.webEngine.dbTypeProperties.db2.DbLibrary | 
+| configuration.webEngine.dbTypeProperties.db2.JdbcProviderName | 
+
+**Changed Values:**
+
+None
+
 ### CF239
 
 **Added Keys:**

@@ -8,18 +8,16 @@ For detailed information about V2 APIs, refer to the [WCM REST V2 API documentat
 
 ## Differences between V1 and V2 APIs
 
-- The request URL and all links in the response body use `wcmrest-v2` instead of `wcmrest`. For example:
+The following table compares the V1 and V2 APIs.
 
-    ```url
-    # V1 API URL
-    /wps/mycontenthandler/wcmrest/PresentationTemplate
-
-    # V2 API URL
-    /wps/mycontenthandler/wcmrest-v2/PresentationTemplate
-    ```
-
-- Request and response bodies use JSON exclusively. You do not need to add the `?mime-type=application/json` query parameter to get a JSON response, which was required for V1 APIs when the request body used XML.
-- The WCM REST V2 Swagger API explorer provides API descriptions, sample request values, and sample response codes.
+| Capability | WCM REST V1 | WCM REST V2 |
+| ------ | -------- | ----------- |
+| Payload format | XML (Atom) or JSON | JSON only |
+| API description | Help center documentation only (no OpenAPI specification), as described in [How to use REST with Web Content Manager items](https://help.hcl-software.com/digital-experience/8.5/wcm/wcm_rest_crud_overview.html){target="_blank"} | OpenAPI specification and an API Explorer |
+| Base path | `/wps/mycontenthandler/wcmrest` | `/wps/mycontenthandler/wcmrest-v2` |
+| Standards | Atom Publication Protocol | OpenAPI |
+| Paging | `page` and `pagesize` parameters, with a total count | `offset` and `limit` (`page` and `pageSize` are also supported in some endpoints), with a total count and a `next` link |
+| Error responses | XML `errors` with a message code | JSON `errors` with a message code |
 
 ## WCM REST V2 API explorer
 
