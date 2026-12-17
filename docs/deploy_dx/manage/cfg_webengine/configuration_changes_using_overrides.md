@@ -5,30 +5,31 @@ title: Configuration changes using overrides
 
 This guide provides detailed steps for updating the `server.xml` properties and for configuring the Digital Experience (DX) Compose server using `configuration.webEngine.configOverrideFiles`.
 
-The snippets are merged into the Open Liberty `server.xml` file. After making changes to the respective `values.yaml` file, apply them by using the `helm upgrade` command. Open Liberty picks up and applies changes at runtime; this does not require a restart.
+The snippets merge into the Open Liberty `server.xml` file. After you change the respective `values.yaml` file, run the `helm upgrade` command to apply the changes. Open Liberty applies the changes at runtime, so you do not need to restart the server.
 
 ## Configuring users or user groups
 
-The following sample snippet shows how to configure a DX WebEngine server to configure or override a user or a user group.
+The following sample snippet adds a user to the default administrator group. This grants the new user administrator access.
 
 ```yaml
 configOverrideFiles:
   user-overrides.xml: |
-    <server description="DX Web Engine server"> 
-      <basicRegistry id="basic" realm="defaultWIMFileBasedRealm"> 
-        <user name="wpsadmin" password="newPass" />
-        <user name="newuser1" password="password" />
-        <group name="wpsadmins" id="cn=wpsadmins,o=defaultWIMFileBasedRealm">
-          <member name="wpsadmin" />
+    <server description="DX Web Engine server">
+      <basicRegistry id="basic" realm="defaultWIMFileBasedRealm">
+        <user id="newuser1" name="newuser1" password="REPLACE_WITH_PASSWORD" />
+        <group id="default-admin-group" name="${DX_ADMIN_GROUP}">
+          <member id="newuser1-member" name="newuser1" />
         </group>
-        <group name="nonadmins" id="cn=nonadmins,o=defaultWIMFileBasedRealm">
-          <member name="newuser1" />
-        </group>
-      </basicRegistry> 
+      </basicRegistry>
     </server>
 ```
 
-The name of the customization in the example (`user-overrides.xml`) can be any string. However, it is recommended that you use a name that describes the change it applies.
+- To extend the default administrator group, use its fixed configuration ID (`default-admin-group`) regardless of the group name. 
+- To override the default administrator user, reuse `default-admin-user`. 
+- To override the default administrator member, reuse `default-admin-member` 
+- Open Liberty does not substitute variables in `id` attributes.
+
+You can use any name for the customization in the example (`user-overrides.xml`). Use a name that describes the change that the customization applies.
 
 To update the default administrator username and password, refer to the steps in [Updating the default admin password](../cfg_webengine/update_wpsadmin_password.md).
 
@@ -424,7 +425,7 @@ Use the following LDAP configuration samples based on your server type:
 
 ### Out-of-the-box configuration
 
-Several out of the box security hardenings have been applied based on [Security hardening for production](https://openliberty.io/docs/latest/security-hardening.html)(https://openliberty.io/docs/latest/reference/config/ldapRegistry.html){target="_blank"}:
+Several out of the box security hardenings have been applied based on [Security hardening for production](https://openliberty.io/docs/latest/security-hardening.html){target="_blank"}:
 
 ```yaml
 configOverrideFiles:
